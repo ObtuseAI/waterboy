@@ -12,6 +12,14 @@
   ],
   "source_files": [
     [
+      ".github/PULL_REQUEST_TEMPLATE.md",
+      "5b47fed04e57c5d858113040675e621d72265c881fd9680cfec5433c4dd99dd4"
+    ],
+    [
+      ".github/workflows/quality.yml",
+      "5bdb93402626a6ddc4dd0ddee2801c2f2c3f6169333226b10fddb6dbf37a9b6a"
+    ],
+    [
       "data/contracts/HISTORICAL_GAMES.md",
       "253328097b260e361eefd368720b4d039ab36a2877eeb027b7acbd04f580c646"
     ],
@@ -33,7 +41,7 @@
     ],
     [
       "scripts/build_release_evidence.py",
-      "0bc7a9d90b507bb7e8585b160cc8d6cbf159ccbc274ef960a0569775dac5375a"
+      "810c664d62d72735a95e5f45a25520e95aa2efd2b7f065fc332f81d2f0ab94e8"
     ],
     [
       "src/universal_sports_engine/__init__.py",
@@ -256,5 +264,5 @@
       "2b1803c5ac8dcbe3437ea507aa7fc2c926097e0aa28afeb39a6647a36ad105d1"
     ]
   ],
-  "source_manifest_sha256": "0dcd0dffdb65bae68c3ad1f05ad37b3a1c47bfddbba13423d130c643f00f2165"
+  "source_manifest_sha256": "7de72acb29259942070b5d8c0bd1532e8c6a58a5a5ecce6cf8ef76634175e272"
 }

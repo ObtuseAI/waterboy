@@ -32,6 +32,7 @@ def _write_json(path: Path, value: object) -> None:
 
 def _source_manifest(root: Path) -> tuple[tuple[str, str], ...]:
     allowed_roots = (
+        root / ".github",
         root / "src",
         root / "tests",
         root / "scripts",

@@ -30,24 +30,24 @@ event or tracking dataset was available.
 
 | Fidelity | League | Games | Events | Seconds | Games/second |
 |---|---|---:|---:|---:|---:|
-| F0_ANALYTICAL | mlb | 10000 | 0 | 0.136 | 73668.95 |
-| F1_EVENT | mlb | 100 | 8830 | 0.341 | 293.43 |
-| F0_ANALYTICAL | nba | 10000 | 0 | 0.143 | 69954.28 |
-| F1_EVENT | nba | 100 | 19954 | 0.455 | 219.99 |
-| F0_ANALYTICAL | wnba | 10000 | 0 | 0.159 | 63051.98 |
-| F1_EVENT | wnba | 100 | 16098 | 0.458 | 218.30 |
-| F0_ANALYTICAL | ncaambb | 10000 | 0 | 0.173 | 57822.69 |
-| F1_EVENT | ncaambb | 100 | 13938 | 0.396 | 252.47 |
-| F0_ANALYTICAL | nfl | 10000 | 0 | 0.128 | 78359.59 |
-| F1_EVENT | nfl | 100 | 16529 | 0.400 | 249.78 |
-| F0_ANALYTICAL | ncaaf | 10000 | 0 | 0.175 | 57288.01 |
-| F1_EVENT | ncaaf | 100 | 17952 | 0.420 | 237.94 |
-| F0_ANALYTICAL | nhl | 10000 | 0 | 0.150 | 66497.28 |
-| F1_EVENT | nhl | 100 | 6583 | 0.306 | 327.20 |
+| F0_ANALYTICAL | mlb | 10000 | 0 | 0.122 | 81808.22 |
+| F1_EVENT | mlb | 100 | 8830 | 0.303 | 329.54 |
+| F0_ANALYTICAL | nba | 10000 | 0 | 0.082 | 122630.17 |
+| F1_EVENT | nba | 100 | 19954 | 0.412 | 242.44 |
+| F0_ANALYTICAL | wnba | 10000 | 0 | 0.135 | 74133.11 |
+| F1_EVENT | wnba | 100 | 16098 | 0.394 | 254.05 |
+| F0_ANALYTICAL | ncaambb | 10000 | 0 | 0.153 | 65491.53 |
+| F1_EVENT | ncaambb | 100 | 13938 | 0.348 | 287.61 |
+| F0_ANALYTICAL | nfl | 10000 | 0 | 0.137 | 73156.80 |
+| F1_EVENT | nfl | 100 | 16529 | 0.371 | 269.87 |
+| F0_ANALYTICAL | ncaaf | 10000 | 0 | 0.098 | 101801.06 |
+| F1_EVENT | ncaaf | 100 | 17952 | 0.432 | 231.39 |
+| F0_ANALYTICAL | nhl | 10000 | 0 | 0.140 | 71293.42 |
+| F1_EVENT | nhl | 100 | 6583 | 0.291 | 343.34 |
 
 ## Reproducibility
 
-- Source manifest SHA-256: `0dcd0dffdb65bae68c3ad1f05ad37b3a1c47bfddbba13423d130c643f00f2165`
+- Source manifest SHA-256: `7de72acb29259942070b5d8c0bd1532e8c6a58a5a5ecce6cf8ef76634175e272`
 - Every event stream is invariant-checked and SHA-256 chained during construction.
 - External replay imports reverify both the event chain and complete result envelope.
 - Same input and seed equality is exercised for every league.
