@@ -1,0 +1,247 @@
+[
+  {
+    "control": "mlb.deterministic_replay",
+    "description": "same seed and version",
+    "passed": true
+  },
+  {
+    "control": "mlb.finite_scores",
+    "description": "scores must be finite",
+    "passed": true
+  },
+  {
+    "control": "mlb.event_integrity",
+    "description": "SHA-256 chain verification",
+    "passed": true
+  },
+  {
+    "control": "mlb.result_integrity",
+    "description": "complete result envelope hash verification",
+    "passed": true
+  },
+  {
+    "control": "mlb.seed_sensitivity",
+    "description": "different seed changes the path",
+    "passed": true
+  },
+  {
+    "control": "mlb.strength_monotonicity",
+    "description": "paired stronger home input must increase mean home score",
+    "passed": true
+  },
+  {
+    "control": "mlb.home_advantage_direction",
+    "description": "home advantage must not be statistically materially reversed",
+    "passed": true
+  },
+  {
+    "control": "nba.deterministic_replay",
+    "description": "same seed and version",
+    "passed": true
+  },
+  {
+    "control": "nba.finite_scores",
+    "description": "scores must be finite",
+    "passed": true
+  },
+  {
+    "control": "nba.event_integrity",
+    "description": "SHA-256 chain verification",
+    "passed": true
+  },
+  {
+    "control": "nba.result_integrity",
+    "description": "complete result envelope hash verification",
+    "passed": true
+  },
+  {
+    "control": "nba.seed_sensitivity",
+    "description": "different seed changes the path",
+    "passed": true
+  },
+  {
+    "control": "nba.strength_monotonicity",
+    "description": "paired stronger home input must increase mean home score",
+    "passed": true
+  },
+  {
+    "control": "nba.home_advantage_direction",
+    "description": "home advantage must not be statistically materially reversed",
+    "passed": true
+  },
+  {
+    "control": "wnba.deterministic_replay",
+    "description": "same seed and version",
+    "passed": true
+  },
+  {
+    "control": "wnba.finite_scores",
+    "description": "scores must be finite",
+    "passed": true
+  },
+  {
+    "control": "wnba.event_integrity",
+    "description": "SHA-256 chain verification",
+    "passed": true
+  },
+  {
+    "control": "wnba.result_integrity",
+    "description": "complete result envelope hash verification",
+    "passed": true
+  },
+  {
+    "control": "wnba.seed_sensitivity",
+    "description": "different seed changes the path",
+    "passed": true
+  },
+  {
+    "control": "wnba.strength_monotonicity",
+    "description": "paired stronger home input must increase mean home score",
+    "passed": true
+  },
+  {
+    "control": "wnba.home_advantage_direction",
+    "description": "home advantage must not be statistically materially reversed",
+    "passed": true
+  },
+  {
+    "control": "ncaambb.deterministic_replay",
+    "description": "same seed and version",
+    "passed": true
+  },
+  {
+    "control": "ncaambb.finite_scores",
+    "description": "scores must be finite",
+    "passed": true
+  },
+  {
+    "control": "ncaambb.event_integrity",
+    "description": "SHA-256 chain verification",
+    "passed": true
+  },
+  {
+    "control": "ncaambb.result_integrity",
+    "description": "complete result envelope hash verification",
+    "passed": true
+  },
+  {
+    "control": "ncaambb.seed_sensitivity",
+    "description": "different seed changes the path",
+    "passed": true
+  },
+  {
+    "control": "ncaambb.strength_monotonicity",
+    "description": "paired stronger home input must increase mean home score",
+    "passed": true
+  },
+  {
+    "control": "ncaambb.home_advantage_direction",
+    "description": "home advantage must not be statistically materially reversed",
+    "passed": true
+  },
+  {
+    "control": "nfl.deterministic_replay",
+    "description": "same seed and version",
+    "passed": true
+  },
+  {
+    "control": "nfl.finite_scores",
+    "description": "scores must be finite",
+    "passed": true
+  },
+  {
+    "control": "nfl.event_integrity",
+    "description": "SHA-256 chain verification",
+    "passed": true
+  },
+  {
+    "control": "nfl.result_integrity",
+    "description": "complete result envelope hash verification",
+    "passed": true
+  },
+  {
+    "control": "nfl.seed_sensitivity",
+    "description": "different seed changes the path",
+    "passed": true
+  },
+  {
+    "control": "nfl.strength_monotonicity",
+    "description": "paired stronger home input must increase mean home score",
+    "passed": true
+  },
+  {
+    "control": "nfl.home_advantage_direction",
+    "description": "home advantage must not be statistically materially reversed",
+    "passed": true
+  },
+  {
+    "control": "ncaaf.deterministic_replay",
+    "description": "same seed and version",
+    "passed": true
+  },
+  {
+    "control": "ncaaf.finite_scores",
+    "description": "scores must be finite",
+    "passed": true
+  },
+  {
+    "control": "ncaaf.event_integrity",
+    "description": "SHA-256 chain verification",
+    "passed": true
+  },
+  {
+    "control": "ncaaf.result_integrity",
+    "description": "complete result envelope hash verification",
+    "passed": true
+  },
+  {
+    "control": "ncaaf.seed_sensitivity",
+    "description": "different seed changes the path",
+    "passed": true
+  },
+  {
+    "control": "ncaaf.strength_monotonicity",
+    "description": "paired stronger home input must increase mean home score",
+    "passed": true
+  },
+  {
+    "control": "ncaaf.home_advantage_direction",
+    "description": "home advantage must not be statistically materially reversed",
+    "passed": true
+  },
+  {
+    "control": "nhl.deterministic_replay",
+    "description": "same seed and version",
+    "passed": true
+  },
+  {
+    "control": "nhl.finite_scores",
+    "description": "scores must be finite",
+    "passed": true
+  },
+  {
+    "control": "nhl.event_integrity",
+    "description": "SHA-256 chain verification",
+    "passed": true
+  },
+  {
+    "control": "nhl.result_integrity",
+    "description": "complete result envelope hash verification",
+    "passed": true
+  },
+  {
+    "control": "nhl.seed_sensitivity",
+    "description": "different seed changes the path",
+    "passed": true
+  },
+  {
+    "control": "nhl.strength_monotonicity",
+    "description": "paired stronger home input must increase mean home score",
+    "passed": true
+  },
+  {
+    "control": "nhl.home_advantage_direction",
+    "description": "home advantage must not be statistically materially reversed",
+    "passed": true
+  }
+]

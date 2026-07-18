@@ -1,0 +1,22 @@
+{
+  "brier_weight": 2.0,
+  "coverage_weight": 2.0,
+  "drift_threshold": 0.12,
+  "elite_count": 6,
+  "experts_per_ensemble": 6,
+  "generations": 8,
+  "interval_learning_rate": 0.04,
+  "long_decay": 0.03,
+  "maximum_brier_deterioration": 0.01,
+  "maximum_coverage_error_deterioration": 0.03,
+  "minimum_calibration_games": 50,
+  "minimum_drift_observations": 40,
+  "minimum_relative_improvement": 0.01,
+  "minimum_train_games": 100,
+  "mutation_scale": 0.12,
+  "online_learning_rate": 0.25,
+  "population_size": 32,
+  "seed": 20260718,
+  "short_decay": 0.20,
+  "target_coverage": 0.90
+}

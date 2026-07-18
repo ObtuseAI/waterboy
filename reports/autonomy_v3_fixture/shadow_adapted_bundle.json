@@ -1,0 +1,937 @@
+{
+  "bundle_hash": "7f1903911221d44a29bbed34a9e13e47e25f0bf8c1ccf3ba880dbc2c2d03722a",
+  "champions": [
+    {
+      "ensemble": {
+        "ensemble_hash": "bb0b6a4184ebbf8489abaf3dc3df077d280c14d888340b59c2871215f6df8360",
+        "evidence_status": "provisional_reference_anchor",
+        "league": "mlb",
+        "profiles": [
+          {
+            "away_strength_exponent": 1.0,
+            "base_away_score": 4.3,
+            "base_home_score": 4.55,
+            "evidence_status": "provisional_reference_anchor",
+            "generation": 0,
+            "home_strength_exponent": 1.0,
+            "league": "mlb",
+            "margin_sd": 4.4,
+            "parent_hash": "",
+            "profile_hash": "ed4a36ddf530bc1e400bae06859869e1b8b9bf4c542f53a193c39d949638d53e",
+            "total_score_sd": 4.6
+          }
+        ],
+        "weights": [
+          1.0
+        ]
+      },
+      "league": "mlb",
+      "promoted": false,
+      "rollback_ensemble": {
+        "ensemble_hash": "bb0b6a4184ebbf8489abaf3dc3df077d280c14d888340b59c2871215f6df8360",
+        "evidence_status": "provisional_reference_anchor",
+        "league": "mlb",
+        "profiles": [
+          {
+            "away_strength_exponent": 1.0,
+            "base_away_score": 4.3,
+            "base_home_score": 4.55,
+            "evidence_status": "provisional_reference_anchor",
+            "generation": 0,
+            "home_strength_exponent": 1.0,
+            "league": "mlb",
+            "margin_sd": 4.4,
+            "parent_hash": "",
+            "profile_hash": "ed4a36ddf530bc1e400bae06859869e1b8b9bf4c542f53a193c39d949638d53e",
+            "total_score_sd": 4.6
+          }
+        ],
+        "weights": [
+          1.0
+        ]
+      },
+      "rollback_state": {
+        "drift_score": 0.050688478956998094,
+        "drift_threshold": 0.12,
+        "ensemble_hash": "bb0b6a4184ebbf8489abaf3dc3df077d280c14d888340b59c2871215f6df8360",
+        "interval_learning_rate": 0.04,
+        "interval_scale": 0.8869204367171584,
+        "learning_rate": 0.25,
+        "long_decay": 0.03,
+        "long_loss_ewma": 5.59425099372921,
+        "minimum_drift_observations": 40,
+        "observations": 50,
+        "short_decay": 0.2,
+        "short_loss_ewma": 5.8778150675050185,
+        "state_hash": "a23ac9f2ccc36db8368dcd341b0025f12d6d2b188c95ca9013b1dc61b461e78a",
+        "status": "healthy",
+        "target_coverage": 0.9,
+        "weights": [
+          1.0
+        ]
+      },
+      "state": {
+        "drift_score": 0.0,
+        "drift_threshold": 0.12,
+        "ensemble_hash": "bb0b6a4184ebbf8489abaf3dc3df077d280c14d888340b59c2871215f6df8360",
+        "interval_learning_rate": 0.04,
+        "interval_scale": 0.8187307530779836,
+        "learning_rate": 0.25,
+        "long_decay": 0.03,
+        "long_loss_ewma": 5.772593588641054,
+        "minimum_drift_observations": 40,
+        "observations": 90,
+        "short_decay": 0.2,
+        "short_loss_ewma": 5.757266428023099,
+        "state_hash": "93fbe3e1a46c9dfd370e304f2ad7ef6c236dce229fc2296d7093ef4c56f780c8",
+        "status": "healthy",
+        "target_coverage": 0.9,
+        "weights": [
+          1.0
+        ]
+      }
+    },
+    {
+      "ensemble": {
+        "ensemble_hash": "60e7da6020d67de678c0d044f300847fde90bf16161917510b08c83bfd5dbe96",
+        "evidence_status": "chronological_calibration_challenger",
+        "league": "nba",
+        "profiles": [
+          {
+            "away_strength_exponent": 1.0,
+            "base_away_score": 113.0,
+            "base_home_score": 116.0,
+            "evidence_status": "provisional_reference_anchor",
+            "generation": 0,
+            "home_strength_exponent": 1.0,
+            "league": "nba",
+            "margin_sd": 15.0,
+            "parent_hash": "",
+            "profile_hash": "1fd107dd93cec7f199c4979e7334f2ad2c7e7d61e6e5d3fa7a7c6741138e40d1",
+            "total_score_sd": 20.0
+          },
+          {
+            "away_strength_exponent": 0.9632460782428364,
+            "base_away_score": 100.41120048415034,
+            "base_home_score": 101.40842755264546,
+            "evidence_status": "train_search_candidate",
+            "generation": 8,
+            "home_strength_exponent": 1.1035181164801218,
+            "league": "nba",
+            "margin_sd": 13.736474631089353,
+            "parent_hash": "d4336fc445a68de29aec9f851052ee18e00a6c18e7198fda34d832e4a727eafd",
+            "profile_hash": "6dabbdf2c5066b2dc80eb6e6088fbe21f308472a7241c3d76a36ea7ae27b0dc9",
+            "total_score_sd": 15.530808786290953
+          },
+          {
+            "away_strength_exponent": 0.9299864332685756,
+            "base_away_score": 99.12089973217256,
+            "base_home_score": 102.60460634910284,
+            "evidence_status": "train_search_candidate",
+            "generation": 7,
+            "home_strength_exponent": 1.0374456736407256,
+            "league": "nba",
+            "margin_sd": 14.476747331295748,
+            "parent_hash": "d4336fc445a68de29aec9f851052ee18e00a6c18e7198fda34d832e4a727eafd",
+            "profile_hash": "2c3b39a22523f4f245dcd1afe8fcfc54544020073f6153bd180207f50ca0fa67",
+            "total_score_sd": 15.986652973245818
+          },
+          {
+            "away_strength_exponent": 0.9314639467993735,
+            "base_away_score": 97.55462255575519,
+            "base_home_score": 100.60692741111606,
+            "evidence_status": "train_search_candidate",
+            "generation": 6,
+            "home_strength_exponent": 1.0481985521298671,
+            "league": "nba",
+            "margin_sd": 13.538006034660736,
+            "parent_hash": "1f29dc288a020ac6049537b27f5d91603e2e548bb8639e20fcd8c9527fa9b748",
+            "profile_hash": "d4336fc445a68de29aec9f851052ee18e00a6c18e7198fda34d832e4a727eafd",
+            "total_score_sd": 16.76275018651739
+          },
+          {
+            "away_strength_exponent": 0.8862112258764434,
+            "base_away_score": 100.34400852330234,
+            "base_home_score": 99.90111885665915,
+            "evidence_status": "train_search_candidate",
+            "generation": 7,
+            "home_strength_exponent": 0.9978232275893777,
+            "league": "nba",
+            "margin_sd": 13.709770977740531,
+            "parent_hash": "4cc9fa6c37e99b992fc73dec931c77bbd815b6a14538deb5d0471d5dfe18a3b3",
+            "profile_hash": "2b9ae85a9ff77cddc6e95f95feff238a5aad863eb1b5a6d4d0c1682859f773cf",
+            "total_score_sd": 14.728999472122727
+          },
+          {
+            "away_strength_exponent": 0.9168426579759286,
+            "base_away_score": 98.08693111402029,
+            "base_home_score": 100.24510182059633,
+            "evidence_status": "train_search_candidate",
+            "generation": 8,
+            "home_strength_exponent": 1.029985233214439,
+            "league": "nba",
+            "margin_sd": 13.914503225184157,
+            "parent_hash": "2c3b39a22523f4f245dcd1afe8fcfc54544020073f6153bd180207f50ca0fa67",
+            "profile_hash": "c24f67abab0bf80575320bbbed67381f38b4de2aeee0cfe291bee9e80ceba669",
+            "total_score_sd": 16.713986694619834
+          }
+        ],
+        "weights": [
+          0.12893045230055183,
+          0.17538891395996567,
+          0.1747196187644406,
+          0.17386258202490054,
+          0.17362605222135616,
+          0.17347238072878526
+        ]
+      },
+      "league": "nba",
+      "promoted": true,
+      "rollback_ensemble": {
+        "ensemble_hash": "938868d720f17e6b997358c0a52254af174a1b3081193720225c3ca7e3eda934",
+        "evidence_status": "provisional_reference_anchor",
+        "league": "nba",
+        "profiles": [
+          {
+            "away_strength_exponent": 1.0,
+            "base_away_score": 113.0,
+            "base_home_score": 116.0,
+            "evidence_status": "provisional_reference_anchor",
+            "generation": 0,
+            "home_strength_exponent": 1.0,
+            "league": "nba",
+            "margin_sd": 15.0,
+            "parent_hash": "",
+            "profile_hash": "1fd107dd93cec7f199c4979e7334f2ad2c7e7d61e6e5d3fa7a7c6741138e40d1",
+            "total_score_sd": 20.0
+          }
+        ],
+        "weights": [
+          1.0
+        ]
+      },
+      "rollback_state": {
+        "drift_score": 0.0,
+        "drift_threshold": 0.12,
+        "ensemble_hash": "938868d720f17e6b997358c0a52254af174a1b3081193720225c3ca7e3eda934",
+        "interval_learning_rate": 0.04,
+        "interval_scale": 1.1502737988572285,
+        "learning_rate": 0.25,
+        "long_decay": 0.03,
+        "long_loss_ewma": 9.584379101566844,
+        "minimum_drift_observations": 40,
+        "observations": 50,
+        "short_decay": 0.2,
+        "short_loss_ewma": 9.00479793127273,
+        "state_hash": "8938e17f435856b6ce780263706e625583f33790ccd311fee85a1564aa1988dd",
+        "status": "healthy",
+        "target_coverage": 0.9,
+        "weights": [
+          1.0
+        ]
+      },
+      "state": {
+        "drift_score": 0.0,
+        "drift_threshold": 0.12,
+        "ensemble_hash": "60e7da6020d67de678c0d044f300847fde90bf16161917510b08c83bfd5dbe96",
+        "interval_learning_rate": 0.04,
+        "interval_scale": 0.9417645335842497,
+        "learning_rate": 0.25,
+        "long_decay": 0.03,
+        "long_loss_ewma": 8.228777215687872,
+        "minimum_drift_observations": 40,
+        "observations": 90,
+        "short_decay": 0.2,
+        "short_loss_ewma": 7.797677877182591,
+        "state_hash": "50f9153230694ee41939e2c093e5fec4dc1a79666b04a7d65f8ac45dcdf6ff9d",
+        "status": "healthy",
+        "target_coverage": 0.9,
+        "weights": [
+          1.1033602702294112e-10,
+          0.5893251182400253,
+          0.16346399073534934,
+          0.08860378788601675,
+          0.08503255688672598,
+          0.07357454614154653
+        ]
+      }
+    },
+    {
+      "ensemble": {
+        "ensemble_hash": "110e0a2b1d912b65c9c8e2421251514d29e036503be2191a6a19c5418d16b42a",
+        "evidence_status": "provisional_reference_anchor",
+        "league": "ncaaf",
+        "profiles": [
+          {
+            "away_strength_exponent": 1.0,
+            "base_away_score": 26.5,
+            "base_home_score": 29.0,
+            "evidence_status": "provisional_reference_anchor",
+            "generation": 0,
+            "home_strength_exponent": 1.0,
+            "league": "ncaaf",
+            "margin_sd": 18.0,
+            "parent_hash": "",
+            "profile_hash": "6c3ad3401f75976c8a0cc1301c7aa9d9ba28a4d78b9bd5ee2432bf29e58493f7",
+            "total_score_sd": 15.7
+          }
+        ],
+        "weights": [
+          1.0
+        ]
+      },
+      "league": "ncaaf",
+      "promoted": false,
+      "rollback_ensemble": {
+        "ensemble_hash": "110e0a2b1d912b65c9c8e2421251514d29e036503be2191a6a19c5418d16b42a",
+        "evidence_status": "provisional_reference_anchor",
+        "league": "ncaaf",
+        "profiles": [
+          {
+            "away_strength_exponent": 1.0,
+            "base_away_score": 26.5,
+            "base_home_score": 29.0,
+            "evidence_status": "provisional_reference_anchor",
+            "generation": 0,
+            "home_strength_exponent": 1.0,
+            "league": "ncaaf",
+            "margin_sd": 18.0,
+            "parent_hash": "",
+            "profile_hash": "6c3ad3401f75976c8a0cc1301c7aa9d9ba28a4d78b9bd5ee2432bf29e58493f7",
+            "total_score_sd": 15.7
+          }
+        ],
+        "weights": [
+          1.0
+        ]
+      },
+      "rollback_state": {
+        "drift_score": 0.053373359494810986,
+        "drift_threshold": 0.12,
+        "ensemble_hash": "110e0a2b1d912b65c9c8e2421251514d29e036503be2191a6a19c5418d16b42a",
+        "interval_learning_rate": 0.04,
+        "interval_scale": 0.9607894391523236,
+        "learning_rate": 0.25,
+        "long_decay": 0.03,
+        "long_loss_ewma": 8.821992883967974,
+        "minimum_drift_observations": 40,
+        "observations": 50,
+        "short_decay": 0.2,
+        "short_loss_ewma": 9.292852281624661,
+        "state_hash": "6490ed8bb46c72d47e410317f52bba03128f9076dbe23088cbd0748735b8b91b",
+        "status": "healthy",
+        "target_coverage": 0.9,
+        "weights": [
+          1.0
+        ]
+      },
+      "state": {
+        "drift_score": 0.0035082198698251758,
+        "drift_threshold": 0.12,
+        "ensemble_hash": "110e0a2b1d912b65c9c8e2421251514d29e036503be2191a6a19c5418d16b42a",
+        "interval_learning_rate": 0.04,
+        "interval_scale": 0.8869204367171581,
+        "learning_rate": 0.25,
+        "long_decay": 0.03,
+        "long_loss_ewma": 8.635516325467263,
+        "minimum_drift_observations": 40,
+        "observations": 90,
+        "short_decay": 0.2,
+        "short_loss_ewma": 8.665811615426467,
+        "state_hash": "758c2e91c5db77d5717b6af5fe29b9bf40a5d2641f67a1fd31a05ed7a8e2a272",
+        "status": "healthy",
+        "target_coverage": 0.9,
+        "weights": [
+          1.0
+        ]
+      }
+    },
+    {
+      "ensemble": {
+        "ensemble_hash": "3a26b1869b41e662ecdfe044a54229c6e5998280f88a6ad5003326302350654e",
+        "evidence_status": "chronological_calibration_challenger",
+        "league": "ncaambb",
+        "profiles": [
+          {
+            "away_strength_exponent": 1.0,
+            "base_away_score": 72.0,
+            "base_home_score": 75.0,
+            "evidence_status": "provisional_reference_anchor",
+            "generation": 0,
+            "home_strength_exponent": 1.0,
+            "league": "ncaambb",
+            "margin_sd": 14.0,
+            "parent_hash": "",
+            "profile_hash": "14be1ec209dc6acf4030c480c7c2c6abf250986580e5da75595419c8fd8028df",
+            "total_score_sd": 16.5
+          },
+          {
+            "away_strength_exponent": 0.9380995927689169,
+            "base_away_score": 64.26338685281874,
+            "base_home_score": 67.90736863209588,
+            "evidence_status": "train_search_candidate",
+            "generation": 8,
+            "home_strength_exponent": 1.1198826403419602,
+            "league": "ncaambb",
+            "margin_sd": 12.337242613541385,
+            "parent_hash": "d908371efab1b1058ff372457736decc2f22f9d69723d762431e794c4f4582e3",
+            "profile_hash": "05bcc37afeab1ab4bf15ea01c88cd88d9e19e259e85a843ba6904dc94e5285ee",
+            "total_score_sd": 11.844982854797419
+          },
+          {
+            "away_strength_exponent": 0.9839084920688369,
+            "base_away_score": 64.17862932003789,
+            "base_home_score": 66.40814600980535,
+            "evidence_status": "train_search_candidate",
+            "generation": 7,
+            "home_strength_exponent": 1.1265354070594922,
+            "league": "ncaambb",
+            "margin_sd": 11.751801481101191,
+            "parent_hash": "5052bec2704f4278b8055686fdfd6fdaca864456ff8480e6bd1c3a16ff8cd5c2",
+            "profile_hash": "d908371efab1b1058ff372457736decc2f22f9d69723d762431e794c4f4582e3",
+            "total_score_sd": 12.527208607031197
+          },
+          {
+            "away_strength_exponent": 1.0302789332906102,
+            "base_away_score": 64.56603709857632,
+            "base_home_score": 68.11959848451264,
+            "evidence_status": "train_search_candidate",
+            "generation": 8,
+            "home_strength_exponent": 1.15845619003206,
+            "league": "ncaambb",
+            "margin_sd": 12.172650135194955,
+            "parent_hash": "d908371efab1b1058ff372457736decc2f22f9d69723d762431e794c4f4582e3",
+            "profile_hash": "a3426257638d3914687ea87b35c7948a9df8423501f8509cc563d4635f364bad",
+            "total_score_sd": 12.250367245233734
+          },
+          {
+            "away_strength_exponent": 0.9757805013766029,
+            "base_away_score": 64.69153447008274,
+            "base_home_score": 67.3019953859376,
+            "evidence_status": "train_search_candidate",
+            "generation": 6,
+            "home_strength_exponent": 1.0463799843916333,
+            "league": "ncaambb",
+            "margin_sd": 12.360366882633027,
+            "parent_hash": "035fdaf6642f08d5f653660bf422cf514301df099700740c1740ff66f014aa95",
+            "profile_hash": "5052bec2704f4278b8055686fdfd6fdaca864456ff8480e6bd1c3a16ff8cd5c2",
+            "total_score_sd": 13.12846794130971
+          },
+          {
+            "away_strength_exponent": 1.0525771945812439,
+            "base_away_score": 65.56062542041047,
+            "base_home_score": 67.05886346685132,
+            "evidence_status": "train_search_candidate",
+            "generation": 8,
+            "home_strength_exponent": 1.0249276075178801,
+            "league": "ncaambb",
+            "margin_sd": 11.814617284868469,
+            "parent_hash": "5052bec2704f4278b8055686fdfd6fdaca864456ff8480e6bd1c3a16ff8cd5c2",
+            "profile_hash": "d5abde343917aae55c5b655aed7e5ce5542a8d6e94ebb6cc5b1dff7aef5b914b",
+            "total_score_sd": 12.842103349942267
+          }
+        ],
+        "weights": [
+          0.15204731462607787,
+          0.17053030010320389,
+          0.17008865902417303,
+          0.1698776799805041,
+          0.16875167581778863,
+          0.16870437044825248
+        ]
+      },
+      "league": "ncaambb",
+      "promoted": true,
+      "rollback_ensemble": {
+        "ensemble_hash": "f4a907f61caeed291d4ccf147414e9c0e97aaef2acbf4a47d08961d80fb12539",
+        "evidence_status": "provisional_reference_anchor",
+        "league": "ncaambb",
+        "profiles": [
+          {
+            "away_strength_exponent": 1.0,
+            "base_away_score": 72.0,
+            "base_home_score": 75.0,
+            "evidence_status": "provisional_reference_anchor",
+            "generation": 0,
+            "home_strength_exponent": 1.0,
+            "league": "ncaambb",
+            "margin_sd": 14.0,
+            "parent_hash": "",
+            "profile_hash": "14be1ec209dc6acf4030c480c7c2c6abf250986580e5da75595419c8fd8028df",
+            "total_score_sd": 16.5
+          }
+        ],
+        "weights": [
+          1.0
+        ]
+      },
+      "rollback_state": {
+        "drift_score": 0.0,
+        "drift_threshold": 0.12,
+        "ensemble_hash": "f4a907f61caeed291d4ccf147414e9c0e97aaef2acbf4a47d08961d80fb12539",
+        "interval_learning_rate": 0.04,
+        "interval_scale": 1.0000000000000013,
+        "learning_rate": 0.25,
+        "long_decay": 0.03,
+        "long_loss_ewma": 8.386494742786283,
+        "minimum_drift_observations": 40,
+        "observations": 50,
+        "short_decay": 0.2,
+        "short_loss_ewma": 8.246116288876184,
+        "state_hash": "b00bf20e38b236488432ebaaa42691474cd68631fd141127185217573f05d4f2",
+        "status": "healthy",
+        "target_coverage": 0.9,
+        "weights": [
+          1.0
+        ]
+      },
+      "state": {
+        "drift_score": 0.03266449323603947,
+        "drift_threshold": 0.12,
+        "ensemble_hash": "3a26b1869b41e662ecdfe044a54229c6e5998280f88a6ad5003326302350654e",
+        "interval_learning_rate": 0.04,
+        "interval_scale": 0.9801986733067586,
+        "learning_rate": 0.25,
+        "long_decay": 0.03,
+        "long_loss_ewma": 8.031293500591644,
+        "minimum_drift_observations": 40,
+        "observations": 90,
+        "short_decay": 0.2,
+        "short_loss_ewma": 8.293631632818368,
+        "state_hash": "fbb1408030fa3f9b6207b7f4c8e4fb9180cc1f2c2cf1f265f61d489e370eb2b9",
+        "status": "healthy",
+        "target_coverage": 0.9,
+        "weights": [
+          1.3836249818109066e-05,
+          0.24749428407453483,
+          0.1857774825592718,
+          0.18331698809408464,
+          0.2330792551989154,
+          0.15031815382337527
+        ]
+      }
+    },
+    {
+      "ensemble": {
+        "ensemble_hash": "52cc748b0f03d805bc32644c746152d71b8878f6cb3e9e2e6df533e3cb3718e2",
+        "evidence_status": "provisional_reference_anchor",
+        "league": "nfl",
+        "profiles": [
+          {
+            "away_strength_exponent": 1.0,
+            "base_away_score": 21.8,
+            "base_home_score": 23.5,
+            "evidence_status": "provisional_reference_anchor",
+            "generation": 0,
+            "home_strength_exponent": 1.0,
+            "league": "nfl",
+            "margin_sd": 14.0,
+            "parent_hash": "",
+            "profile_hash": "2cf12a1c59550d09aad4853366ee45da48461195286aba2fc665167a2d0accd0",
+            "total_score_sd": 13.7
+          }
+        ],
+        "weights": [
+          1.0
+        ]
+      },
+      "league": "nfl",
+      "promoted": false,
+      "rollback_ensemble": {
+        "ensemble_hash": "52cc748b0f03d805bc32644c746152d71b8878f6cb3e9e2e6df533e3cb3718e2",
+        "evidence_status": "provisional_reference_anchor",
+        "league": "nfl",
+        "profiles": [
+          {
+            "away_strength_exponent": 1.0,
+            "base_away_score": 21.8,
+            "base_home_score": 23.5,
+            "evidence_status": "provisional_reference_anchor",
+            "generation": 0,
+            "home_strength_exponent": 1.0,
+            "league": "nfl",
+            "margin_sd": 14.0,
+            "parent_hash": "",
+            "profile_hash": "2cf12a1c59550d09aad4853366ee45da48461195286aba2fc665167a2d0accd0",
+            "total_score_sd": 13.7
+          }
+        ],
+        "weights": [
+          1.0
+        ]
+      },
+      "rollback_state": {
+        "drift_score": 0.009386081910553939,
+        "drift_threshold": 0.12,
+        "ensemble_hash": "52cc748b0f03d805bc32644c746152d71b8878f6cb3e9e2e6df533e3cb3718e2",
+        "interval_learning_rate": 0.04,
+        "interval_scale": 0.923116346386637,
+        "learning_rate": 0.25,
+        "long_decay": 0.03,
+        "long_loss_ewma": 8.229562938300864,
+        "minimum_drift_observations": 40,
+        "observations": 50,
+        "short_decay": 0.2,
+        "short_loss_ewma": 8.306806290127815,
+        "state_hash": "c56bdf6245fc5a57c735db00e6d448c6670f5a96632121cbfa3e9d7e30dd0e91",
+        "status": "healthy",
+        "target_coverage": 0.9,
+        "weights": [
+          1.0
+        ]
+      },
+      "state": {
+        "drift_score": 0.055956431136555775,
+        "drift_threshold": 0.12,
+        "ensemble_hash": "52cc748b0f03d805bc32644c746152d71b8878f6cb3e9e2e6df533e3cb3718e2",
+        "interval_learning_rate": 0.04,
+        "interval_scale": 0.8693582353988077,
+        "learning_rate": 0.25,
+        "long_decay": 0.03,
+        "long_loss_ewma": 8.225798650623538,
+        "minimum_drift_observations": 40,
+        "observations": 90,
+        "short_decay": 0.2,
+        "short_loss_ewma": 8.686084986360328,
+        "state_hash": "7833a83844625da6d292a09a0ef94572dfbd5ed027e33ab1b249eecc21f9fa97",
+        "status": "healthy",
+        "target_coverage": 0.9,
+        "weights": [
+          1.0
+        ]
+      }
+    },
+    {
+      "ensemble": {
+        "ensemble_hash": "b4268f4251d62981ee852625c817f48947e9e12aecc39da1b77d4ff869c86289",
+        "evidence_status": "chronological_calibration_challenger",
+        "league": "nhl",
+        "profiles": [
+          {
+            "away_strength_exponent": 1.0,
+            "base_away_score": 2.95,
+            "base_home_score": 3.2,
+            "evidence_status": "provisional_reference_anchor",
+            "generation": 0,
+            "home_strength_exponent": 1.0,
+            "league": "nhl",
+            "margin_sd": 2.4,
+            "parent_hash": "",
+            "profile_hash": "dd2f407da7fec8a4017fec2f6e311c3010d4f874c1d156f9dc4a4d9ba25576c3",
+            "total_score_sd": 2.3
+          },
+          {
+            "away_strength_exponent": 1.3618435036484602,
+            "base_away_score": 2.8140096579368463,
+            "base_home_score": 2.9827709409299437,
+            "evidence_status": "train_search_candidate",
+            "generation": 6,
+            "home_strength_exponent": 1.0164249111888564,
+            "league": "nhl",
+            "margin_sd": 2.4067107458645474,
+            "parent_hash": "c0f59c1041dfffbcb83db90b24931ee0acf8315cd86d375cd903b1869716224f",
+            "profile_hash": "560b8c3bf885c09aba0c04204376e3091a28ca9006785a1e982d822fd4f20158",
+            "total_score_sd": 1.9217750431804201
+          },
+          {
+            "away_strength_exponent": 1.3918430671368498,
+            "base_away_score": 2.8395546024633056,
+            "base_home_score": 3.001160815782975,
+            "evidence_status": "train_search_candidate",
+            "generation": 8,
+            "home_strength_exponent": 0.9742513551643636,
+            "league": "nhl",
+            "margin_sd": 2.347437453084234,
+            "parent_hash": "7e6cc68f9f179e60b9ad230a27f90dbac843e9dfc33f83849a71a51a37077069",
+            "profile_hash": "b792aed5100d5cfef059e56fe733dc686f999130857572ef57702f98220e5374",
+            "total_score_sd": 1.9848807761955292
+          },
+          {
+            "away_strength_exponent": 1.3675649819385032,
+            "base_away_score": 2.67379397546478,
+            "base_home_score": 3.2244694632163426,
+            "evidence_status": "train_search_candidate",
+            "generation": 5,
+            "home_strength_exponent": 0.9979113276154296,
+            "league": "nhl",
+            "margin_sd": 2.315479052327515,
+            "parent_hash": "3e88d5bd7565e8748490af5a78d84b19a8534868a6331d4d1752f34943540487",
+            "profile_hash": "c0f59c1041dfffbcb83db90b24931ee0acf8315cd86d375cd903b1869716224f",
+            "total_score_sd": 1.8514937320015388
+          },
+          {
+            "away_strength_exponent": 1.365373323994108,
+            "base_away_score": 2.6479224044804157,
+            "base_home_score": 3.0420403168143237,
+            "evidence_status": "train_search_candidate",
+            "generation": 5,
+            "home_strength_exponent": 0.8190424527874777,
+            "league": "nhl",
+            "margin_sd": 2.469930832788603,
+            "parent_hash": "e20a271760ee2ecb08354c7be8fa7b0533bc22ccf66bb8691f131706d6d4193d",
+            "profile_hash": "16e8f92eddd415582a8ca2282946b318fe60e8845d896d93538b603bc8cd0555",
+            "total_score_sd": 1.754941135672797
+          },
+          {
+            "away_strength_exponent": 1.444774898245588,
+            "base_away_score": 2.8087224671677236,
+            "base_home_score": 2.900908465085074,
+            "evidence_status": "train_search_candidate",
+            "generation": 8,
+            "home_strength_exponent": 0.9764064324855087,
+            "league": "nhl",
+            "margin_sd": 2.4088026880950175,
+            "parent_hash": "560b8c3bf885c09aba0c04204376e3091a28ca9006785a1e982d822fd4f20158",
+            "profile_hash": "cbd5bb21fef457140e843a9455f9d3d073749dc621ad2bef307a40f02fe73c53",
+            "total_score_sd": 1.8330168778160287
+          }
+        ],
+        "weights": [
+          0.16286673514032046,
+          0.16755705994655176,
+          0.16752559730854746,
+          0.1673849214822694,
+          0.16737507931387444,
+          0.1672906068084365
+        ]
+      },
+      "league": "nhl",
+      "promoted": true,
+      "rollback_ensemble": {
+        "ensemble_hash": "382ec0d5185a96f540f91839c8bd6328d408d70a8ec1f16352aa22553c05bcfb",
+        "evidence_status": "provisional_reference_anchor",
+        "league": "nhl",
+        "profiles": [
+          {
+            "away_strength_exponent": 1.0,
+            "base_away_score": 2.95,
+            "base_home_score": 3.2,
+            "evidence_status": "provisional_reference_anchor",
+            "generation": 0,
+            "home_strength_exponent": 1.0,
+            "league": "nhl",
+            "margin_sd": 2.4,
+            "parent_hash": "",
+            "profile_hash": "dd2f407da7fec8a4017fec2f6e311c3010d4f874c1d156f9dc4a4d9ba25576c3",
+            "total_score_sd": 2.3
+          }
+        ],
+        "weights": [
+          1.0
+        ]
+      },
+      "rollback_state": {
+        "drift_score": 0.0,
+        "drift_threshold": 0.12,
+        "ensemble_hash": "382ec0d5185a96f540f91839c8bd6328d408d70a8ec1f16352aa22553c05bcfb",
+        "interval_learning_rate": 0.04,
+        "interval_scale": 0.9801986733067568,
+        "learning_rate": 0.25,
+        "long_decay": 0.03,
+        "long_loss_ewma": 4.723961751695468,
+        "minimum_drift_observations": 40,
+        "observations": 50,
+        "short_decay": 0.2,
+        "short_loss_ewma": 4.6298625684220225,
+        "state_hash": "7ce259e0d6f333426389c555b9f568c802b7265ae0ac4a6a55ba9f98184c8ee5",
+        "status": "healthy",
+        "target_coverage": 0.9,
+        "weights": [
+          1.0
+        ]
+      },
+      "state": {
+        "drift_score": 0.0,
+        "drift_threshold": 0.12,
+        "ensemble_hash": "b4268f4251d62981ee852625c817f48947e9e12aecc39da1b77d4ff869c86289",
+        "interval_learning_rate": 0.04,
+        "interval_scale": 0.9801986733067561,
+        "learning_rate": 0.25,
+        "long_decay": 0.03,
+        "long_loss_ewma": 4.599749180852678,
+        "minimum_drift_observations": 40,
+        "observations": 90,
+        "short_decay": 0.2,
+        "short_loss_ewma": 4.349387937549807,
+        "state_hash": "253f6e160e5566546bedc54a69316b0bed6def3e7c3d378c94dd56375d59de13",
+        "status": "healthy",
+        "target_coverage": 0.9,
+        "weights": [
+          0.11399533888828041,
+          0.19661716688245462,
+          0.2167900976627797,
+          0.18688072694737573,
+          0.14146108610804536,
+          0.14425558351106413
+        ]
+      }
+    },
+    {
+      "ensemble": {
+        "ensemble_hash": "369bd1fab70c4fe9c443214b61e5bb1297947388fae8402061d599b6dc5a975d",
+        "evidence_status": "chronological_calibration_challenger",
+        "league": "wnba",
+        "profiles": [
+          {
+            "away_strength_exponent": 1.0,
+            "base_away_score": 80.0,
+            "base_home_score": 82.0,
+            "evidence_status": "provisional_reference_anchor",
+            "generation": 0,
+            "home_strength_exponent": 1.0,
+            "league": "wnba",
+            "margin_sd": 14.0,
+            "parent_hash": "",
+            "profile_hash": "a9efcb5f3219e8e9a3df4fdce3b3f767165faa82fe41cf874bdb0716548bb4d9",
+            "total_score_sd": 17.5
+          },
+          {
+            "away_strength_exponent": 1.0251595474377284,
+            "base_away_score": 72.11403431035531,
+            "base_home_score": 71.69042161368746,
+            "evidence_status": "train_search_candidate",
+            "generation": 7,
+            "home_strength_exponent": 1.0938685005129976,
+            "league": "wnba",
+            "margin_sd": 12.553668307327136,
+            "parent_hash": "468447632d3bbfb0286c4335ad436b5f32c841251c8614e5f2096d0b5dbf0a3f",
+            "profile_hash": "af6c47cb9cc880f80388c052e42e219dc4055b7d2c8b6e1346332703b49299e5",
+            "total_score_sd": 13.255930520302046
+          },
+          {
+            "away_strength_exponent": 1.0981336628870195,
+            "base_away_score": 71.11342291633342,
+            "base_home_score": 73.62693210352198,
+            "evidence_status": "train_search_candidate",
+            "generation": 7,
+            "home_strength_exponent": 1.1420227255585949,
+            "league": "wnba",
+            "margin_sd": 12.523765694931425,
+            "parent_hash": "7d2a641dbd76ac6fde3dfa526718e79569f129327958d60c3dfafc464b75af97",
+            "profile_hash": "b83f84e526bc77753ff0561968a83ca3f84f62dad23a54b08c2869b88226c810",
+            "total_score_sd": 13.124434195991878
+          },
+          {
+            "away_strength_exponent": 0.9827239039722672,
+            "base_away_score": 73.07586506043492,
+            "base_home_score": 73.49995936972549,
+            "evidence_status": "train_search_candidate",
+            "generation": 7,
+            "home_strength_exponent": 1.060463397601755,
+            "league": "wnba",
+            "margin_sd": 11.322075003472191,
+            "parent_hash": "02a8002ff7041946836ce1a1fcb8f53773f3b838801f82797911d7fbf267efec",
+            "profile_hash": "6b7ed5b7bfddee7d6ec43ca6649a0fd953a0954c5a818b269d146c55b54ea0e2",
+            "total_score_sd": 13.178399018766651
+          },
+          {
+            "away_strength_exponent": 0.9391411924229954,
+            "base_away_score": 73.82314278504273,
+            "base_home_score": 72.09561563722342,
+            "evidence_status": "train_search_candidate",
+            "generation": 6,
+            "home_strength_exponent": 1.1340765001951492,
+            "league": "wnba",
+            "margin_sd": 12.028397269421774,
+            "parent_hash": "ab7556213fe56f2a8c712da7df880059839437bfee109b7996749fcea6802355",
+            "profile_hash": "5fb5c12d474e17f2c2719e637aa37a3fb53d24a5dda665aa15e1c8ce0cc9961b",
+            "total_score_sd": 14.119914546223248
+          },
+          {
+            "away_strength_exponent": 1.0428759542867176,
+            "base_away_score": 73.34588663690329,
+            "base_home_score": 70.67653549724727,
+            "evidence_status": "train_search_candidate",
+            "generation": 6,
+            "home_strength_exponent": 1.177066395306101,
+            "league": "wnba",
+            "margin_sd": 12.30699982423615,
+            "parent_hash": "7d2a641dbd76ac6fde3dfa526718e79569f129327958d60c3dfafc464b75af97",
+            "profile_hash": "468447632d3bbfb0286c4335ad436b5f32c841251c8614e5f2096d0b5dbf0a3f",
+            "total_score_sd": 13.296762898729602
+          }
+        ],
+        "weights": [
+          0.14546085482667262,
+          0.1713210376892588,
+          0.17089076167696657,
+          0.1708509658434923,
+          0.17074437378062704,
+          0.17073200618298265
+        ]
+      },
+      "league": "wnba",
+      "promoted": true,
+      "rollback_ensemble": {
+        "ensemble_hash": "92022b12c8dd03d4fb005a8a84b4041b3370ee4e401e2e281230d8f6c3b3d284",
+        "evidence_status": "provisional_reference_anchor",
+        "league": "wnba",
+        "profiles": [
+          {
+            "away_strength_exponent": 1.0,
+            "base_away_score": 80.0,
+            "base_home_score": 82.0,
+            "evidence_status": "provisional_reference_anchor",
+            "generation": 0,
+            "home_strength_exponent": 1.0,
+            "league": "wnba",
+            "margin_sd": 14.0,
+            "parent_hash": "",
+            "profile_hash": "a9efcb5f3219e8e9a3df4fdce3b3f767165faa82fe41cf874bdb0716548bb4d9",
+            "total_score_sd": 17.5
+          }
+        ],
+        "weights": [
+          1.0
+        ]
+      },
+      "rollback_state": {
+        "drift_score": 0.0,
+        "drift_threshold": 0.12,
+        "ensemble_hash": "92022b12c8dd03d4fb005a8a84b4041b3370ee4e401e2e281230d8f6c3b3d284",
+        "interval_learning_rate": 0.04,
+        "interval_scale": 1.06183654654536,
+        "learning_rate": 0.25,
+        "long_decay": 0.03,
+        "long_loss_ewma": 8.828494403135926,
+        "minimum_drift_observations": 40,
+        "observations": 50,
+        "short_decay": 0.2,
+        "short_loss_ewma": 8.776294316432912,
+        "state_hash": "bb00abb17fee66e3eb9152039b5e33447479ed0e079dd11c90c8fca060eb8d21",
+        "status": "healthy",
+        "target_coverage": 0.9,
+        "weights": [
+          1.0
+        ]
+      },
+      "state": {
+        "drift_score": 0.034010092999338264,
+        "drift_threshold": 0.12,
+        "ensemble_hash": "369bd1fab70c4fe9c443214b61e5bb1297947388fae8402061d599b6dc5a975d",
+        "interval_learning_rate": 0.04,
+        "interval_scale": 1.0408107741923893,
+        "learning_rate": 0.25,
+        "long_decay": 0.03,
+        "long_loss_ewma": 8.300244006128747,
+        "minimum_drift_observations": 40,
+        "observations": 90,
+        "short_decay": 0.2,
+        "short_loss_ewma": 8.582536076694385,
+        "state_hash": "ae0ce766963e2c17eec1ba08d7b118c8c96dcc80952634178f48041eb2454805",
+        "status": "healthy",
+        "target_coverage": 0.9,
+        "weights": [
+          2.3626823306179495e-07,
+          0.398845266826086,
+          0.08337764062148095,
+          0.15725428716220335,
+          0.23035294396144723,
+          0.13016962516054942
+        ]
+      }
+    }
+  ],
+  "created_at": "2036-12-11T15:00:00+00:00",
+  "protocol_version": "recursive-calibration-v1"
+}

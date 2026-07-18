@@ -1,0 +1,191 @@
+{
+  "bundle_hash": "56c5551d36093708f6da5ad0165f968a12c69c7ede7216959f7a4d532a40d754",
+  "bundle_reproduced": true,
+  "deterministic_recursive_search": true,
+  "evidence_status": "synthetic_autonomy_audit_not_real_world_certification",
+  "leagues": [
+    {
+      "challenger_score": {
+        "composite_loss": 5.628048038203239,
+        "games": 50,
+        "home_win_brier": 0.21438362127823524,
+        "interval_coverage": 0.88,
+        "interval_coverage_error": 0.020000000000000018,
+        "mean_joint_negative_log_likelihood": 5.159280795646769
+      },
+      "decision": "retained_incumbent:brier_guardrail_failed",
+      "generations": 8,
+      "incumbent_score": {
+        "composite_loss": 5.874629433875539,
+        "games": 50,
+        "home_win_brier": 0.20077420341310603,
+        "interval_coverage": 0.96,
+        "interval_coverage_error": 0.05999999999999994,
+        "mean_joint_negative_log_likelihood": 5.353081027049327
+      },
+      "league": "mlb",
+      "promoted": false,
+      "relative_improvement": 0.04197394890142503,
+      "selected_ensemble_hash": "bb0b6a4184ebbf8489abaf3dc3df077d280c14d888340b59c2871215f6df8360",
+      "selected_state_hash": "a23ac9f2ccc36db8368dcd341b0025f12d6d2b188c95ca9013b1dc61b461e78a"
+    },
+    {
+      "challenger_score": {
+        "composite_loss": 8.248030969834542,
+        "games": 50,
+        "home_win_brier": 0.0698963567147646,
+        "interval_coverage": 0.94,
+        "interval_coverage_error": 0.039999999999999925,
+        "mean_joint_negative_log_likelihood": 8.028238256405013
+      },
+      "decision": "promoted",
+      "generations": 8,
+      "incumbent_score": {
+        "composite_loss": 9.310371209830079,
+        "games": 50,
+        "home_win_brier": 0.0654562378544873,
+        "interval_coverage": 0.83,
+        "interval_coverage_error": 0.07000000000000006,
+        "mean_joint_negative_log_likelihood": 9.039458734121103
+      },
+      "league": "nba",
+      "promoted": true,
+      "relative_improvement": 0.11410288763501682,
+      "selected_ensemble_hash": "60e7da6020d67de678c0d044f300847fde90bf16161917510b08c83bfd5dbe96",
+      "selected_state_hash": "fe671acbd9f09da2f1984ffa82fa65ab28b4110cb59498739477866e598f119d"
+    },
+    {
+      "challenger_score": {
+        "composite_loss": 8.761251921087043,
+        "games": 50,
+        "home_win_brier": 0.2309784924355083,
+        "interval_coverage": 0.87,
+        "interval_coverage_error": 0.030000000000000027,
+        "mean_joint_negative_log_likelihood": 8.239294936216025
+      },
+      "decision": "retained_incumbent:minimum_relative_improvement_not_met",
+      "generations": 8,
+      "incumbent_score": {
+        "composite_loss": 8.809151979845048,
+        "games": 50,
+        "home_win_brier": 0.22737367673106743,
+        "interval_coverage": 0.92,
+        "interval_coverage_error": 0.020000000000000018,
+        "mean_joint_negative_log_likelihood": 8.314404626382911
+      },
+      "league": "ncaaf",
+      "promoted": false,
+      "relative_improvement": 0.005437533472869828,
+      "selected_ensemble_hash": "110e0a2b1d912b65c9c8e2421251514d29e036503be2191a6a19c5418d16b42a",
+      "selected_state_hash": "6490ed8bb46c72d47e410317f52bba03128f9076dbe23088cbd0748735b8b91b"
+    },
+    {
+      "challenger_score": {
+        "composite_loss": 8.216060900552336,
+        "games": 50,
+        "home_win_brier": 0.16681685856160933,
+        "interval_coverage": 0.92,
+        "interval_coverage_error": 0.020000000000000018,
+        "mean_joint_negative_log_likelihood": 7.842427183429115
+      },
+      "decision": "promoted",
+      "generations": 8,
+      "incumbent_score": {
+        "composite_loss": 8.578503263410775,
+        "games": 50,
+        "home_win_brier": 0.16468304335835116,
+        "interval_coverage": 0.9,
+        "interval_coverage_error": 0.0,
+        "mean_joint_negative_log_likelihood": 8.249137176694074
+      },
+      "league": "ncaambb",
+      "promoted": true,
+      "relative_improvement": 0.04225006993986202,
+      "selected_ensemble_hash": "3a26b1869b41e662ecdfe044a54229c6e5998280f88a6ad5003326302350654e",
+      "selected_state_hash": "924515d3adfcde4094160bbe9a1c1741be83320aad2c0d1e322f724c309fcb9d"
+    },
+    {
+      "challenger_score": {
+        "composite_loss": 8.35269018511674,
+        "games": 50,
+        "home_win_brier": 0.23858136537417907,
+        "interval_coverage": 0.89,
+        "interval_coverage_error": 0.010000000000000009,
+        "mean_joint_negative_log_likelihood": 7.855527454368383
+      },
+      "decision": "retained_incumbent:minimum_relative_improvement_not_met",
+      "generations": 8,
+      "incumbent_score": {
+        "composite_loss": 8.427984368402127,
+        "games": 50,
+        "home_win_brier": 0.23551834611431333,
+        "interval_coverage": 0.94,
+        "interval_coverage_error": 0.039999999999999925,
+        "mean_joint_negative_log_likelihood": 7.8769476761735
+      },
+      "league": "nfl",
+      "promoted": false,
+      "relative_improvement": 0.008933830438470725,
+      "selected_ensemble_hash": "52cc748b0f03d805bc32644c746152d71b8878f6cb3e9e2e6df533e3cb3718e2",
+      "selected_state_hash": "c56bdf6245fc5a57c735db00e6d448c6670f5a96632121cbfa3e9d7e30dd0e91"
+    },
+    {
+      "challenger_score": {
+        "composite_loss": 4.7671157212113355,
+        "games": 50,
+        "home_win_brier": 0.2228624325270619,
+        "interval_coverage": 0.9,
+        "interval_coverage_error": 0.0,
+        "mean_joint_negative_log_likelihood": 4.321390856157212
+      },
+      "decision": "promoted",
+      "generations": 8,
+      "incumbent_score": {
+        "composite_loss": 4.831941943380519,
+        "games": 50,
+        "home_win_brier": 0.2199413705553162,
+        "interval_coverage": 0.91,
+        "interval_coverage_error": 0.010000000000000009,
+        "mean_joint_negative_log_likelihood": 4.372059202269887
+      },
+      "league": "nhl",
+      "promoted": true,
+      "relative_improvement": 0.013416183995751795,
+      "selected_ensemble_hash": "b4268f4251d62981ee852625c817f48947e9e12aecc39da1b77d4ff869c86289",
+      "selected_state_hash": "9e103f41a8cf8181c03bde20e2b260ff7daa3ca261c7c760e94c10dca68cc368"
+    },
+    {
+      "challenger_score": {
+        "composite_loss": 8.379522034337166,
+        "games": 50,
+        "home_win_brier": 0.16069882492885665,
+        "interval_coverage": 0.9,
+        "interval_coverage_error": 0.0,
+        "mean_joint_negative_log_likelihood": 8.058124384479452
+      },
+      "decision": "promoted",
+      "generations": 8,
+      "incumbent_score": {
+        "composite_loss": 9.188926654018786,
+        "games": 50,
+        "home_win_brier": 0.16577671914460065,
+        "interval_coverage": 0.87,
+        "interval_coverage_error": 0.030000000000000027,
+        "mean_joint_negative_log_likelihood": 8.797373215729584
+      },
+      "league": "wnba",
+      "promoted": true,
+      "relative_improvement": 0.08808478401855853,
+      "selected_ensemble_hash": "369bd1fab70c4fe9c443214b61e5bb1297947388fae8402061d599b6dc5a975d",
+      "selected_state_hash": "b5389b73b296d8ff3307fa1679ea4534b3e0cdb82aba2cf0f5a58625c2587f88"
+    }
+  ],
+  "promotions": 4,
+  "shadow_bundle_hash": "7f1903911221d44a29bbed34a9e13e47e25f0bf8c1ccf3ba880dbc2c2d03722a",
+  "shadow_bundle_reproduced": true,
+  "shadow_drift_alerts": 0,
+  "shadow_weight_adjustments": 4,
+  "total_leagues": 7,
+  "verified_ledger_records": 7,
+  "weight_adjustments": 7
+}
