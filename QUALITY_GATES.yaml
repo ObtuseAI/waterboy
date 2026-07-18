@@ -1,0 +1,61 @@
+version: 3
+live_wagering: prohibited
+engineering:
+  strict_mypy_required: true
+  ruff_required: true
+  integration_suite_required: true
+kernel:
+  exact_replay_required: true
+  event_hash_chain_required: true
+  result_envelope_hash_required: true
+  monotonic_clock_required: true
+  stable_phase_order_required: true
+  invalid_state_fails_closed: true
+  deterministic_label_addressed_rng_required: true
+leagues:
+  required: [mlb, nba, wnba, ncaambb, nfl, ncaaf, nhl]
+  complete_game_flow_required: true
+  event_log_required: true
+  rule_source_version_required: true
+  maximum_rule_coverage_claim: complete_game_flow_subset
+accuracy:
+  synthetic_data_may_certify_real_world_calibration: false
+  reference_anchor_status: provisional_reference_anchor
+  mean_score_error_within_domain_tolerance: true
+  total_score_sd_error_within_domain_tolerance: true
+  home_advantage_material_reversal_z_minimum: -1.96
+  paired_strength_monotonicity_required: true
+  point_in_time_feature_cutoff_required: true
+  chronological_split_separation_required: true
+  proper_distribution_scores_required_for_historical_evaluation: true
+  held_out_point_in_time_data_required_for_certification: true
+autonomy:
+  configuration_file_required: AUTONOMY_CONFIG.json
+  bounded_parameter_search_required: true
+  deterministic_candidate_generation_required: true
+  train_calibration_test_shadow_separation_required: true
+  prequential_calibration_required: true
+  test_data_may_select_or_tune_candidate: false
+  evaluator_or_rule_mutation_allowed: false
+  complete_failed_trial_ledger_required: true
+  profile_hash_required: true
+  ensemble_hash_required: true
+  adaptive_state_hash_required: true
+  champion_bundle_hash_required: true
+  rollback_hash_required: true
+  drift_quarantine_required: true
+  existing_checkpoint_overwrite_allowed: false
+  synthetic_autonomy_audit_may_certify_real_world_accuracy: false
+performance:
+  reference_report: reports/PERFORMANCE_AUDIT_V3_FINAL.json
+  minimum_f0_games_per_second: 75000
+  minimum_single_worker_f1_games_per_second: 250
+  minimum_best_four_worker_speedup_over_single_worker: 1.20
+stress:
+  minimum_randomized_games: 14000
+  result_integrity_failures_allowed: 0
+  negative_controls_required: true
+domain_neutral_bridge:
+  sport_specific_core_types_allowed: false
+  evidence_metadata_required: true
+  live_action_adapter_allowed: false

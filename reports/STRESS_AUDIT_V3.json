@@ -1,0 +1,58 @@
+[
+  {
+    "elapsed_seconds": 4.125197799992748,
+    "events": 173637,
+    "failures": 0,
+    "games": 2000,
+    "league": "mlb",
+    "maximum_events_per_game": 170
+  },
+  {
+    "elapsed_seconds": 8.791729899996426,
+    "events": 399470,
+    "failures": 0,
+    "games": 2000,
+    "league": "nba",
+    "maximum_events_per_game": 247
+  },
+  {
+    "elapsed_seconds": 7.10191549998126,
+    "events": 322910,
+    "failures": 0,
+    "games": 2000,
+    "league": "wnba",
+    "maximum_events_per_game": 213
+  },
+  {
+    "elapsed_seconds": 6.147122299997136,
+    "events": 279714,
+    "failures": 0,
+    "games": 2000,
+    "league": "ncaambb",
+    "maximum_events_per_game": 195
+  },
+  {
+    "elapsed_seconds": 6.622597000008682,
+    "events": 332517,
+    "failures": 0,
+    "games": 2000,
+    "league": "nfl",
+    "maximum_events_per_game": 300
+  },
+  {
+    "elapsed_seconds": 7.214139299991075,
+    "events": 361722,
+    "failures": 0,
+    "games": 2000,
+    "league": "ncaaf",
+    "maximum_events_per_game": 238
+  },
+  {
+    "elapsed_seconds": 2.8979713000007905,
+    "events": 133334,
+    "failures": 0,
+    "games": 2000,
+    "league": "nhl",
+    "maximum_events_per_game": 104
+  }
+]

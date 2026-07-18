@@ -1,0 +1,135 @@
+[
+  {
+    "elapsed_seconds": 0.13574239998706616,
+    "events": 0,
+    "fidelity": "F0_ANALYTICAL",
+    "games": 10000,
+    "games_per_second": 73668.94942886542,
+    "league": "mlb",
+    "results": 10000,
+    "workers": 1
+  },
+  {
+    "elapsed_seconds": 0.3407911999966018,
+    "events": 8830,
+    "fidelity": "F1_EVENT",
+    "games": 100,
+    "games_per_second": 293.43480700498475,
+    "league": "mlb",
+    "workers": 2
+  },
+  {
+    "elapsed_seconds": 0.14295050001237541,
+    "events": 0,
+    "fidelity": "F0_ANALYTICAL",
+    "games": 10000,
+    "games_per_second": 69954.28486877825,
+    "league": "nba",
+    "results": 10000,
+    "workers": 1
+  },
+  {
+    "elapsed_seconds": 0.4545626000035554,
+    "events": 19954,
+    "fidelity": "F1_EVENT",
+    "games": 100,
+    "games_per_second": 219.99170191128314,
+    "league": "nba",
+    "workers": 2
+  },
+  {
+    "elapsed_seconds": 0.15859930001897737,
+    "events": 0,
+    "fidelity": "F0_ANALYTICAL",
+    "games": 10000,
+    "games_per_second": 63051.980675850646,
+    "league": "wnba",
+    "results": 10000,
+    "workers": 1
+  },
+  {
+    "elapsed_seconds": 0.45809050000389107,
+    "events": 16098,
+    "fidelity": "F1_EVENT",
+    "games": 100,
+    "games_per_second": 218.2974761518752,
+    "league": "wnba",
+    "workers": 2
+  },
+  {
+    "elapsed_seconds": 0.17294249997939914,
+    "events": 0,
+    "fidelity": "F0_ANALYTICAL",
+    "games": 10000,
+    "games_per_second": 57822.68673802678,
+    "league": "ncaambb",
+    "results": 10000,
+    "workers": 1
+  },
+  {
+    "elapsed_seconds": 0.3960789999982808,
+    "events": 13938,
+    "fidelity": "F1_EVENT",
+    "games": 100,
+    "games_per_second": 252.47488506190447,
+    "league": "ncaambb",
+    "workers": 2
+  },
+  {
+    "elapsed_seconds": 0.1276167999894824,
+    "events": 0,
+    "fidelity": "F0_ANALYTICAL",
+    "games": 10000,
+    "games_per_second": 78359.58902608557,
+    "league": "nfl",
+    "results": 10000,
+    "workers": 1
+  },
+  {
+    "elapsed_seconds": 0.40035370000987314,
+    "events": 16529,
+    "fidelity": "F1_EVENT",
+    "games": 100,
+    "games_per_second": 249.7791327956602,
+    "league": "nfl",
+    "workers": 2
+  },
+  {
+    "elapsed_seconds": 0.17455659998813644,
+    "events": 0,
+    "fidelity": "F0_ANALYTICAL",
+    "games": 10000,
+    "games_per_second": 57288.00859251177,
+    "league": "ncaaf",
+    "results": 10000,
+    "workers": 1
+  },
+  {
+    "elapsed_seconds": 0.42027029997552745,
+    "events": 17952,
+    "fidelity": "F1_EVENT",
+    "games": 100,
+    "games_per_second": 237.94210536843323,
+    "league": "ncaaf",
+    "workers": 2
+  },
+  {
+    "elapsed_seconds": 0.1503820999932941,
+    "events": 0,
+    "fidelity": "F0_ANALYTICAL",
+    "games": 10000,
+    "games_per_second": 66497.27594205643,
+    "league": "nhl",
+    "results": 10000,
+    "workers": 1
+  },
+  {
+    "elapsed_seconds": 0.3056190999923274,
+    "events": 6583,
+    "fidelity": "F1_EVENT",
+    "games": 100,
+    "games_per_second": 327.20468060572955,
+    "league": "nhl",
+    "workers": 2
+  }
+]

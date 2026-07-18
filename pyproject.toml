@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "universal-sports-engine"
+version = "0.3.0"
+description = "Deterministic multi-league sports simulation and counterfactual research engine"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Universal Sports Engine Research Program" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["mypy>=1.16", "pytest>=9.0", "ruff>=0.12"]
+
+[project.scripts]
+sports-engine = "universal_sports_engine.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src", "scripts"]
