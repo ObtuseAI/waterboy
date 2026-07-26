@@ -100,7 +100,7 @@ being mislabeled as a live forecast.
 
 | Dimension | Verified local evidence |
 |---|---:|
-| Historical bootstrap | 179,383 valid games copied query-only from Dummy |
+| Historical bootstrap | 179,383 valid games copied query-only from the retained source corpus |
 | Current seven-day board | 107 games: 92 MLB and 15 WNBA on 2026-07-26 |
 | Scheduled pregame projections | 94 |
 | League packs | 7 |
@@ -135,9 +135,6 @@ reference anchors. Sport semantics never leak into the domain-neutral event core
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
-
-# Query-only historical bootstrap; Dummy is never modified.
-.\.venv\Scripts\waterboy.exe import-dummy-history
 
 # Refresh the rolling seven-day board.
 .\.venv\Scripts\waterboy.exe refresh-data --days 7
@@ -230,7 +227,7 @@ an authenticated TLS reverse proxy with rate limits and network policy.
 |---|---|
 | [Architecture](./ARCHITECTURE.md) | Kernel, application, data, and fidelity boundaries |
 | [Production runbook](./PRODUCTION_RUNBOOK.md) | Bootstrap, deployment, refresh, backup, and incident response |
-| [Pipeline lineage](./DATA_PIPELINE_LINEAGE.md) | Exact Dummy-to-Waterboy reuse and exclusion boundary |
+| [Pipeline lineage](./DATA_PIPELINE_LINEAGE.md) | Exact source-corpus reuse and exclusion boundary |
 | [Data rights and provenance](./DATA_RIGHTS_AND_PROVENANCE.md) | Source, caching, and permitted-use responsibilities |
 | [Known limitations](./KNOWN_LIMITATIONS.md) | What Waterboy does not currently model or prove |
 | [Version 0.4 evidence](./reports/RELEASE_EVIDENCE_V4.md) | Current release and browser verification |
