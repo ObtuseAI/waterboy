@@ -19,7 +19,29 @@ isolated league packs behind one fast interface.
 
 </div>
 
-![Waterboy dashboard](./docs/assets/waterboy-dashboard.png)
+![Waterboy product presentation](./docs/assets/waterboy-dashboard.png)
+
+## The product presentation
+
+Waterboy opens with a complete, evidence-backed explanation of the working
+system before handing control to the current-week board and Matchup Lab:
+
+| Presentation surface | What it explains |
+|---|---|
+| Live engine pulse | Database integrity, current source, model identity, remote-write boundary, and the complete projection output shape |
+| Platform capabilities | Counterfactual depth, deterministic replay, payload provenance, visible uncertainty, winner semantics, and execution isolation |
+| Six-stage pipeline | Capture, normalize, remember, estimate, simulate, and publish contracts |
+| Architecture stack | Dashboard/API/CLI, application services, team intelligence, seven league packs, and the immutable event kernel |
+| Projection anatomy | Why scores are decimals, how the `✓` is selected, what probabilities and 80% intervals mean, and how evidence labels constrain the claim |
+| League intelligence | Sport-specific rules, periods, overtime behavior, recency half-lives, and current-window game counts for all seven leagues |
+| Evidence and fidelity | Automated quality results, F0–F3 readiness boundaries, semantic RNG, event-chain identity, and exact replay |
+| Working product | The live seven-day schedule, organized league filters, and the fully interactive hypothetical matchup studio |
+| Evidence boundary | Missing real-time inputs, provisional calibration status, and the explicit absence of wagering or execution authority |
+
+The presentation is responsive, keyboard navigable, CSP-compatible, and uses
+the same versioned API as every other Waterboy client. It does not substitute
+decorative claims for evidence: illustrative values are labeled, current counts
+are loaded from the live application, and unsupported fidelity remains gated.
 
 ## What Waterboy does
 
