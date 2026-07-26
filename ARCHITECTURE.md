@@ -1,4 +1,4 @@
-# Architecture
+# Waterboy Architecture
 
 ## Decision
 
@@ -17,7 +17,11 @@ Kimi build:
 ## Layers
 
 ```text
-CLI / SDK / domain-neutral bridge
+Web UI / versioned HTTP API / CLI / SDK / domain-neutral bridge
+          |
+Projection service, weekly board, hypothetical-matchup orchestration
+          |
+Normalized point-in-time games, SQLite provenance store, bounded feed clients
           |
 Champion governance, recursive calibration, adaptive weights, drift quarantine
           |
@@ -31,6 +35,34 @@ Domain-neutral event log, state, rules, RNG, replay
 League packs own scoring, timing, possession/inning/drive/shift semantics, and
 reference anchors. The kernel contains no player, ball, puck, inning, possession,
 or scoreboard type.
+
+## Sports-data and projection boundary
+
+The production application adds a domain adapter outside the neutral kernel:
+
+1. Read-only source adapters normalize public scoreboards or a protected local
+   historical database into `GameRecord`.
+2. `SportsDataStore` records every normalized observation together with source URL,
+   observation time, ingest run, and payload SHA-256.
+3. `ProjectionEngine` estimates recency-weighted, opponent-adjusted attack and
+   defense ratings, shrinks them toward league priors, and derives score parameters.
+4. The existing analytical F0 engine produces deterministic, reproducible score
+   distributions from those parameters.
+5. `SportsEngineService` exposes scheduled weekly games and hypothetical pairings
+   without giving the web layer direct database or simulation-kernel access.
+
+Final games are observations, not projections. In-progress games show their
+observed score and intentionally withhold a pregame projection. Sparse or stale
+history remains visible in the projection evidence status instead of being hidden.
+
+## Application boundary
+
+FastAPI validates and bounds all external inputs, emits a versioned `/api/v1`
+surface, and serves a static no-build dashboard. The browser does not evaluate
+server-provided HTML. Security headers are applied globally, API responses are
+non-cacheable, and remote binding requires an explicit operator flag. A remote
+deployment must add TLS, authentication, rate limiting, and network policy at the
+reverse proxy as described in `PRODUCTION_RUNBOOK.md`.
 
 ## Fidelity
 

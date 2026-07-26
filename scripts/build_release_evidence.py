@@ -37,6 +37,7 @@ def _source_manifest(root: Path) -> tuple[tuple[str, str], ...]:
         root / "tests",
         root / "scripts",
         root / "data",
+        root / "docs",
         root / "dummy_bridge",
     )
     files = tuple(
@@ -55,7 +56,14 @@ def _source_manifest(root: Path) -> tuple[tuple[str, str], ...]:
             for path in root.iterdir()
             if path.is_file()
             and (
-                path.name in {".gitattributes", ".gitignore", "LICENSE"}
+                path.name
+                in {
+                    ".dockerignore",
+                    ".gitattributes",
+                    ".gitignore",
+                    "Dockerfile",
+                    "LICENSE",
+                }
                 or path.suffix in {".json", ".md", ".toml", ".yaml"}
             )
         )

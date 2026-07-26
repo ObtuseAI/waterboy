@@ -31,7 +31,7 @@ from universal_sports_engine.adaptive import (
 from universal_sports_engine.core.rng import normal
 from universal_sports_engine.reference import ANCHORS
 
-type JsonValue = None | bool | int | float | str | list[JsonValue] | dict[str, JsonValue]
+type JsonValue = bool | int | float | str | list[JsonValue] | dict[str, JsonValue] | None
 
 
 @dataclass(frozen=True, slots=True)

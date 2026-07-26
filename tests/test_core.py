@@ -25,6 +25,7 @@ from universal_sports_engine.core.types import (
 )
 from universal_sports_engine.league_packs.common import ENGINE_VERSION
 from universal_sports_engine.simulation import simulate_game
+from waterboy import __version__ as waterboy_version
 
 
 def test_random_draws_are_label_addressed_and_repeatable() -> None:
@@ -36,7 +37,7 @@ def test_random_draws_are_label_addressed_and_repeatable() -> None:
 
 
 def test_package_and_evidence_versions_match() -> None:
-    assert __version__ == ENGINE_VERSION == "0.3.0"
+    assert waterboy_version == __version__ == ENGINE_VERSION == "0.4.0"
 
 
 def test_rng_rejects_invalid_inputs() -> None:
