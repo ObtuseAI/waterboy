@@ -133,6 +133,13 @@ def test_web_api_and_dashboard_security_headers(tmp_path: Path) -> None:
             dashboard = await client.get("/")
             assert dashboard.status_code == 200
             assert "Every league" in dashboard.text
+            assert "From raw game history to a replayable decision surface." in dashboard.text
+            assert "Anatomy of a projection" in dashboard.text
+            assert "Stop reading. Run Waterboy." in dashboard.text
+            assert 'id="leagues"' in dashboard.text
+            assert 'id="evidence"' in dashboard.text
+            assert 'id="live-engine"' in dashboard.text
+            assert "style=" not in dashboard.text
             assert dashboard.headers["x-frame-options"] == "DENY"
             assert "default-src 'self'" in dashboard.headers["content-security-policy"]
 

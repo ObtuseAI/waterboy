@@ -71,9 +71,16 @@ async function loadHealth() {
     const health = await api("/api/v1/health");
     pill.classList.add(health.status === "healthy" ? "is-healthy" : "is-error");
     byId("health-text").textContent = health.status === "healthy" ? "System healthy" : "System degraded";
+    byId("engine-integrity").textContent =
+      health.database?.integrity === "ok" ? "SQLite verified · OK" : "Database degraded";
+    byId("ingest-source").textContent =
+      health.database?.latest_ingest?.source?.replaceAll("_", " ") || "No ingest recorded";
+    byId("remote-writes").textContent = health.remote_writes ? "Enabled" : "Disabled";
   } catch (_error) {
     pill.classList.add("is-error");
     byId("health-text").textContent = "System unavailable";
+    byId("engine-integrity").textContent = "Unavailable";
+    byId("ingest-source").textContent = "Unavailable";
   }
 }
 
@@ -109,6 +116,7 @@ async function loadWeek() {
     const projected = state.week.games.filter((row) => row.projection).length;
     byId("games-count").textContent = String(state.week.games.length);
     byId("projection-count").textContent = String(projected);
+    byId("live-projection-count").textContent = String(projected);
     byId("week-title").textContent =
       `${calendarDate(state.week.window.start)} — ` +
       calendarDate(state.week.window.end_exclusive);
@@ -118,6 +126,12 @@ async function loadWeek() {
     for (const [league, count] of Object.entries(state.week.counts_by_league)) {
       const target = byId(`count-${league}`);
       if (target) target.textContent = String(count);
+      const showcase = byId(`league-live-${league}`);
+      if (showcase) {
+        showcase.textContent = count === 0
+          ? "No games in current window"
+          : `${count} game${count === 1 ? "" : "s"} in current window`;
+      }
     }
     renderSchedule();
   } catch (error) {
@@ -352,13 +366,23 @@ function resultStat(value, label) {
   return node;
 }
 
+function activateView(viewId) {
+  document.querySelectorAll(".mode-tab").forEach((item) => {
+    item.classList.toggle("is-active", item.dataset.view === viewId);
+  });
+  document.querySelectorAll(".view-panel").forEach((panel) => {
+    panel.hidden = panel.id !== viewId;
+  });
+}
+
 function wireEvents() {
   document.querySelectorAll(".mode-tab").forEach((button) => {
-    button.addEventListener("click", () => {
-      document.querySelectorAll(".mode-tab").forEach((item) => item.classList.remove("is-active"));
-      button.classList.add("is-active");
-      document.querySelectorAll(".view-panel").forEach((panel) => { panel.hidden = true; });
-      byId(button.dataset.view).hidden = false;
+    button.addEventListener("click", () => activateView(button.dataset.view));
+  });
+
+  document.querySelectorAll("[data-open-view]").forEach((link) => {
+    link.addEventListener("click", () => {
+      activateView(link.dataset.openView);
     });
   });
 
@@ -390,7 +414,7 @@ function wireEvents() {
     } finally {
       setTimeout(() => {
         button.disabled = false;
-        button.textContent = "↻ Refresh data";
+        button.textContent = "↻ Refresh";
       }, 1800);
     }
   });
