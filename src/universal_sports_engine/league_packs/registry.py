@@ -15,6 +15,20 @@ from universal_sports_engine.league_packs.hockey import NHL, simulate_nhl
 
 Simulator = Callable[[int, float, float], GameResult]
 
+LEAGUE_ALIASES = {
+    "wba": "wnba",
+    "ncaam": "ncaambb",
+    "ncaamb": "ncaambb",
+    "ncaa-m": "ncaambb",
+}
+
+
+def normalize_league_id(league: str) -> str:
+    """Normalize supported public aliases to the stable internal league ID."""
+
+    normalized = league.strip().lower()
+    return LEAGUE_ALIASES.get(normalized, normalized)
+
 
 def league_identities() -> tuple[LeagueIdentity, ...]:
     """Return every supported league in stable order."""
@@ -31,7 +45,7 @@ def league_ids() -> tuple[str, ...]:
 def simulator_for(league: str) -> Simulator:
     """Resolve a simulator or fail explicitly with the supported set."""
 
-    normalized = league.strip().lower()
+    normalized = normalize_league_id(league)
     if normalized == "mlb":
         return simulate_mlb
     if normalized in BASKETBALL_CONFIGS:

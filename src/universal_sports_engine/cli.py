@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 from dataclasses import asdict
+from datetime import date
 from pathlib import Path
 
 from universal_sports_engine.accuracy import (
@@ -32,12 +33,16 @@ from universal_sports_engine.core.replay_io import read_result, write_result
 from universal_sports_engine.core.types import GameResult
 from universal_sports_engine.league_packs.registry import league_identities, league_ids
 from universal_sports_engine.season import round_robin_schedule, simulate_season
+from universal_sports_engine.settings import DEFAULT_CACHE_DIR, DEFAULT_DATA_PATH
 from universal_sports_engine.simulation import counterfactual_game, simulate_game
 from universal_sports_engine.validation import validate_all, validate_league
 
 
 def _parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="sports-engine")
+    parser = argparse.ArgumentParser(
+        prog="waterboy",
+        description="Waterboy deterministic multi-league sports simulation engine",
+    )
     subparsers = parser.add_subparsers(dest="command", required=True)
     subparsers.add_parser("list-leagues")
 
@@ -106,6 +111,51 @@ def _parser() -> argparse.ArgumentParser:
     counterfactual.add_argument("--seed", required=True, type=int)
     counterfactual.add_argument("--home-strength", required=True, type=float)
     counterfactual.add_argument("--away-strength", required=True, type=float)
+
+    serve = subparsers.add_parser("serve")
+    serve.add_argument("--host", default="127.0.0.1")
+    serve.add_argument("--port", default=8765, type=int)
+    serve.add_argument("--data", default=DEFAULT_DATA_PATH, type=Path)
+    serve.add_argument("--cache", default=DEFAULT_CACHE_DIR, type=Path)
+    serve.add_argument("--allow-remote", action="store_true")
+
+    refresh = subparsers.add_parser("refresh-data")
+    refresh.add_argument("--data", default=DEFAULT_DATA_PATH, type=Path)
+    refresh.add_argument("--cache", default=DEFAULT_CACHE_DIR, type=Path)
+    refresh.add_argument("--start", type=date.fromisoformat)
+    refresh.add_argument("--days", default=7, type=int)
+    refresh.add_argument("--history-days", default=0, type=int)
+    refresh.add_argument("--force", action="store_true")
+
+    import_dummy = subparsers.add_parser("import-dummy-history")
+    import_dummy.add_argument("--data", default=DEFAULT_DATA_PATH, type=Path)
+    import_dummy.add_argument("--cache", default=DEFAULT_CACHE_DIR, type=Path)
+    import_dummy.add_argument(
+        "--source",
+        default=Path(r"C:\src\engine\dummy\runtime\autonomy\sports_history.db"),
+        type=Path,
+    )
+
+    week = subparsers.add_parser("project-week")
+    week.add_argument("--data", default=DEFAULT_DATA_PATH, type=Path)
+    week.add_argument("--cache", default=DEFAULT_CACHE_DIR, type=Path)
+    week.add_argument("--start", type=date.fromisoformat)
+    week.add_argument("--days", default=7, type=int)
+    week.add_argument("--league")
+    week.add_argument("--simulations", default=2_000, type=int)
+    week.add_argument("--seed", default=20_260_726, type=int)
+
+    matchup = subparsers.add_parser("simulate-matchup")
+    matchup.add_argument("--data", default=DEFAULT_DATA_PATH, type=Path)
+    matchup.add_argument("--cache", default=DEFAULT_CACHE_DIR, type=Path)
+    matchup.add_argument("--league", required=True)
+    matchup.add_argument("--home", required=True)
+    matchup.add_argument("--away", required=True)
+    matchup.add_argument("--home-name")
+    matchup.add_argument("--away-name")
+    matchup.add_argument("--neutral-site", action="store_true")
+    matchup.add_argument("--simulations", default=10_000, type=int)
+    matchup.add_argument("--seed", default=20_260_726, type=int)
     return parser
 
 
@@ -288,6 +338,75 @@ def main() -> None:
             "away_score_delta": paired.away_score_delta,
             "shared_seed": paired.shared_seed,
         }
+    elif args.command == "serve":
+        from universal_sports_engine.web_app import run_server
+
+        run_server(
+            host=args.host,
+            port=args.port,
+            data_path=args.data,
+            cache_dir=args.cache,
+            allow_remote=args.allow_remote,
+        )
+        return
+    elif args.command in {
+        "refresh-data",
+        "import-dummy-history",
+        "project-week",
+        "simulate-matchup",
+    }:
+        from universal_sports_engine.service import SportsEngineService
+
+        service = SportsEngineService.from_paths(args.data, args.cache)
+        if args.command == "refresh-data":
+            if args.history_days:
+                ingest_results = service.pipeline.refresh_history(
+                    lookback_days=args.history_days,
+                    force=args.force,
+                )
+                output = {
+                    "status": (
+                        "ok"
+                        if all(result.status == "ok" for result in ingest_results)
+                        else "partial"
+                    ),
+                    "results": [asdict(result) for result in ingest_results],
+                    "remote_writes": 0,
+                }
+            else:
+                output = service.refresh_current_week(
+                    start=args.start,
+                    days=args.days,
+                    force=args.force,
+                )
+        elif args.command == "import-dummy-history":
+            output = {
+                "status": "ok",
+                "source_mode": "sqlite_query_only",
+                "results": [
+                    asdict(result)
+                    for result in service.pipeline.import_dummy_history(args.source)
+                ],
+            }
+        elif args.command == "project-week":
+            output = service.week(
+                start=args.start,
+                days=args.days,
+                league=args.league,
+                simulations=args.simulations,
+                seed=args.seed,
+            )
+        else:
+            output = service.hypothetical(
+                league=args.league,
+                home_team_id=args.home,
+                away_team_id=args.away,
+                home_team_name=args.home_name,
+                away_team_name=args.away_name,
+                neutral_site=args.neutral_site,
+                simulations=args.simulations,
+                seed=args.seed,
+            )
     else:
         raise AssertionError(f"Unhandled command: {args.command}")
     print(json.dumps(output, indent=2, sort_keys=True))

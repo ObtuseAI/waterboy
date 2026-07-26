@@ -1,0 +1,15 @@
+.git
+.github
+.mypy_cache
+.pytest_cache
+.ruff_cache
+.venv
+.repro-venv
+.repro-v3-venv
+__pycache__
+*.egg-info
+build
+dist
+output
+reports
+runtime

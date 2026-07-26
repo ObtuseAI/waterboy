@@ -1,4 +1,4 @@
-# Universal Sports Engine Rules
+# Waterboy Engine Rules
 
 - Keep the simulation truth independent from rendering.
 - Preserve deterministic replay: identical versions, inputs, and seed must produce identical events.

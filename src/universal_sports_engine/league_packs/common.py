@@ -17,7 +17,7 @@ from universal_sports_engine.core.types import (
     payload,
 )
 
-ENGINE_VERSION = "0.3.0"
+ENGINE_VERSION = "0.4.0"
 
 
 @dataclass(frozen=True, slots=True)

@@ -2,52 +2,53 @@
 
 ## Executive determination
 
-**VERSION 0.3 ADAPTIVE AUDITED PROVISIONAL MULTI-LEAGUE ENGINE COMPLETE**
+**VERSION 0.4 PRODUCTION APPLICATION IMPLEMENTED; REAL-WORLD PREDICTIVE
+CERTIFICATION REMAINS PROVISIONAL**
 
-Engineering scope is complete for deterministic F0/F1 simulation, portable replay,
-counterfactual branching, batch execution, seasons, tournaments, seven league
-packs, validation, negative controls, fidelity gating, CLI, and the domain-neutral
-future-adaptation bridge.
+Waterboy now includes a provenance-backed sports-data layer, read-only
+historical import, bounded current-scoreboard ingestion, a deterministic
+recency/opponent-adjusted projection model, current-week boards, hypothetical
+matchups, a versioned HTTP API, and a responsive seven-league dashboard.
 
-The audit added strict typing, full result-envelope integrity, temporal and phase
-invariants, confidence-aware reference gates, distributional historical evaluation,
-current rule-source manifests, randomized stress testing, and a distinct analytical
-F0 path.
+Supported user-facing categories are MLB, NFL, NCAAF, NBA, WNBA (`wba` alias),
+NCAAM (`ncaam`/`ncaamb` aliases), and NHL. Projected scores are displayed to one
+decimal place and the higher-probability team is marked with a check.
 
-Version 0.3 adds bounded recursive analytical calibration, deterministic population
-search, online expert weighting, adaptive interval coverage, drift quarantine,
-content-addressed champion checkpoints, rollback lineage, and chained promotion
-ledgers. The seven-league synthetic autonomy arena was exactly reproducible, adjusted
-all seven expert pools, promoted four challengers, and correctly retained three
-incumbents under preregistered guardrails.
+## Local operational snapshot
 
-Certification is intentionally blocked at held-out real-world calibration because
-the Kimi remote workspace was not exported and no licensed point-in-time event or
-tracking dataset exists in the local handoff.
+On 2026-07-26, the protected Dummy sports-history database was read through a
+query-only SQLite connection and copied into the target repository's independent
+runtime store:
 
-## Recovery note
+- 179,383 valid historical game rows across seven league packs.
+- 107 unique games on the live seven-day board after a bounded public refresh.
+- 94 scheduled games received pregame projections; live games displayed observed
+  scores and withheld pregame projections.
+- The weekly board completed in approximately 1.1 seconds at the smoke-test
+  simulation tier.
 
-The prior remote run stopped during Stage 5 expansion. Its recovery agents remained
-pending for over an hour, and the Kimi memory quota expired before the repository
-was exported. This local build reconstructs the captured architecture and completes
-the executable scope without claiming to possess the lost remote artifacts.
+This snapshot is time-sensitive. Operators must run `refresh-data` to obtain a
+new current-week view.
 
-## Verified release evidence
+## Evidence boundary
 
-- Static analysis: strict `mypy` and `ruff` passed.
-- Integration/replay suite: 62 tests passed.
-- Reference-anchor run: 500 games per league, 3,500 total; all seven remained
-  `provisional_reference_anchor`.
-- Negative and mechanism controls: 49 executed, zero failures.
-- Randomized stress: 14,000 games and 2,003,304 verified events, zero failures.
-- Performance: F0 exceeded 137,000 games/second in every league; single-worker F1
-  ranged from 372 to 1,204 games/second with full result-envelope hashing.
-- At two workers, F1 throughput improved 2.18x to 4.99x versus the version 0.1
-  evidence benchmark, depending on league.
-- Clean wheel reproduction: package installed in a new virtual environment and
-  independently ran league discovery and an NHL simulation.
-- Kimi desktop process: stopped. The separate Kimi CLI process was preserved.
-- Recursive autonomy audit: seven leagues, eight generations each, 224 candidates
-  per generation wave, four promotions, three guarded retentions, seven weight
-  adjustments, exact bundle reload reproduction, four further prospective-shadow
-  weight changes, zero drift alerts, and exact shadow-checkpoint reproduction.
+The deterministic kernel, replay envelope, league packs, API contracts, ingestion
+controls, and UI flows are testable software claims. Forecast quality is a
+different claim. The application reports intervals, sample counts, data-through
+times, sparse/stale evidence states, and limitations, but it is not certified as
+best-in-class or profitable.
+
+No licensed point-in-time event/tracking dataset or independent prospective
+held-out campaign is included. F2 tracking calibration, F3 physics/rendering, live
+injury/roster/weather context, betting, and order execution remain outside scope.
+See `KNOWN_LIMITATIONS.md`.
+
+## Operations
+
+The server binds to localhost by default. Remote binding is an explicit action and
+requires an authenticated TLS reverse proxy, rate limits, monitoring, backups, and
+network policy. See `PRODUCTION_RUNBOOK.md` and `DATA_PIPELINE_LINEAGE.md`.
+
+Historic version 0.3 evidence remains preserved in `reports/RELEASE_EVIDENCE.md`.
+Version 0.4 verification is recorded separately in
+`reports/RELEASE_EVIDENCE_V4.md`.

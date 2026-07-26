@@ -65,7 +65,7 @@ def simulate_many(league: str, games: int, seed: int, workers: int) -> tuple[Gam
     if os.name == "nt" and (not main_file or main_file.startswith("<")):
         raise ParallelExecutionUnavailableError(
             "Windows process workers require an importable __main__ file; "
-            "run through sports-engine, pytest, or a script guarded by "
+            "run through waterboy, pytest, or a script guarded by "
             "if __name__ == '__main__'"
         )
     tasks = ((league, seed + index) for index in range(games))

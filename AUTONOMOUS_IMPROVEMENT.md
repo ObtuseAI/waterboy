@@ -60,16 +60,16 @@ and an untouched test audit after the champion is frozen.
 ## Commands
 
 ```powershell
-.\.venv\Scripts\sports-engine.exe auto-improve `
+.\.venv\Scripts\waterboy.exe auto-improve `
   --csv data\point-in-time\historical.csv `
   --config AUTONOMY_CONFIG.json `
   --output reports\improvement-run-001
 
-.\.venv\Scripts\sports-engine.exe simulate-adaptive `
+.\.venv\Scripts\waterboy.exe simulate-adaptive `
   --bundle reports\improvement-run-001\champion_bundle.json `
   --league nba --seed 42 --home-strength 1.0 --away-strength 1.0
 
-.\.venv\Scripts\sports-engine.exe adapt-online `
+.\.venv\Scripts\waterboy.exe adapt-online `
   --csv data\point-in-time\shadow.csv `
   --config AUTONOMY_CONFIG.json `
   --bundle reports\improvement-run-001\champion_bundle.json `

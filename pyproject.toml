@@ -3,23 +3,36 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "universal-sports-engine"
-version = "0.3.0"
-description = "Deterministic multi-league sports simulation and counterfactual research engine"
+name = "waterboy-sports-engine"
+version = "0.4.0"
+description = "Waterboy: deterministic multi-league sports simulation and projection engine"
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
-authors = [{ name = "Universal Sports Engine Research Program" }]
-dependencies = []
+authors = [{ name = "Waterboy Research Program" }]
+dependencies = [
+  "fastapi>=0.116,<1",
+  "pydantic>=2.9,<3",
+  "uvicorn>=0.35,<1",
+]
 
 [project.optional-dependencies]
-dev = ["mypy>=1.16", "pytest>=9.0", "ruff>=0.12"]
+dev = [
+  "httpx>=0.28,<1",
+  "mypy>=1.16",
+  "pytest>=9.0",
+  "ruff>=0.12",
+]
 
 [project.scripts]
+waterboy = "universal_sports_engine.cli:main"
 sports-engine = "universal_sports_engine.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+universal_sports_engine = ["web/static/*"]
 
 [tool.pytest.ini_options]
 addopts = "-ra --strict-markers"

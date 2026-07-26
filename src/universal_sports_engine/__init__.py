@@ -1,4 +1,4 @@
-"""Universal Sports Engine public API."""
+"""Waterboy public API under the original import-compatible namespace."""
 
 from universal_sports_engine.analytical import (
     AdaptiveAnalyticalResult,
@@ -14,7 +14,7 @@ from universal_sports_engine.simulation import (
     simulate_many,
 )
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 __all__ = [
     "AdaptiveAnalyticalResult",

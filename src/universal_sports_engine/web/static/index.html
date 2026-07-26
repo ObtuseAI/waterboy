@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Waterboy is a deterministic seven-league sports projection and hypothetical matchup engine.">
+  <title>Waterboy · Sports Simulation Intelligence</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Waterboy home">
+      <span class="brand-mark" aria-hidden="true">W</span>
+      <span>
+        <strong>Waterboy</strong>
+        <small>Sports Intelligence</small>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <span class="health-pill" id="health-pill">
+        <span class="status-dot"></span>
+        <span id="health-text">Checking system</span>
+      </span>
+      <button class="button button-quiet" id="refresh-button" type="button">
+        <span aria-hidden="true">↻</span> Refresh data
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Waterboy · deterministic sports intelligence</p>
+        <h1>Every league.<br><span>Any matchup.</span></h1>
+        <p class="hero-copy">
+          One elite command center for current-week score distributions and
+          hypothetical games—powered by provenance-backed history, exact replay,
+          visible uncertainty, and up to 50,000 simulations per matchup.
+        </p>
+      </div>
+      <div class="hero-metrics" aria-label="Current week summary">
+        <article>
+          <span id="games-count">—</span>
+          <small>Games loaded</small>
+        </article>
+        <article>
+          <span id="projection-count">—</span>
+          <small>Projected</small>
+        </article>
+        <article>
+          <span>7</span>
+          <small>League packs</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="showcase" aria-labelledby="showcase-title">
+      <div class="showcase-heading">
+        <div>
+          <p class="eyebrow">Inside the engine</p>
+          <h2 id="showcase-title">From schedule to simulation—without the black box.</h2>
+        </div>
+        <p>
+          Waterboy turns source-backed game history into transparent team state,
+          then routes it through a deterministic posterior simulation stack.
+        </p>
+      </div>
+
+      <div class="engine-flow" aria-label="Waterboy projection pipeline">
+        <article>
+          <span>01</span>
+          <strong>Read-only data</strong>
+          <small>Schedules, scores, timestamps, and payload hashes</small>
+        </article>
+        <i aria-hidden="true">→</i>
+        <article>
+          <span>02</span>
+          <strong>Team intelligence</strong>
+          <small>Recency, opponent adjustment, shrinkage, and freshness</small>
+        </article>
+        <i aria-hidden="true">→</i>
+        <article>
+          <span>03</span>
+          <strong>Posterior worlds</strong>
+          <small>Deterministic score distributions with replayable seeds</small>
+        </article>
+        <i aria-hidden="true">→</i>
+        <article>
+          <span>04</span>
+          <strong>Decision clarity</strong>
+          <small>Decimal scores, winner marks, intervals, and evidence labels</small>
+        </article>
+      </div>
+
+      <div class="proof-grid">
+        <article>
+          <strong>179K+</strong>
+          <span>historical-game bootstrap snapshot</span>
+        </article>
+        <article>
+          <strong>7</strong>
+          <span>isolated league rule packs</span>
+        </article>
+        <article>
+          <strong>50K</strong>
+          <span>simulations per hypothetical matchup</span>
+        </article>
+        <article>
+          <strong>Exact</strong>
+          <span>same-input, same-seed replay</span>
+        </article>
+      </div>
+    </section>
+
+    <nav class="mode-tabs" aria-label="Engine modes">
+      <button class="mode-tab is-active" type="button" data-view="week-view">
+        Current week
+      </button>
+      <button class="mode-tab" type="button" data-view="lab-view">
+        Matchup lab
+      </button>
+      <a class="api-link" href="/docs">API docs <span aria-hidden="true">↗</span></a>
+    </nav>
+
+    <section id="week-view" class="view-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Rolling seven-day board</p>
+          <h2 id="week-title">Current week</h2>
+        </div>
+        <p class="updated-text" id="updated-text">Loading schedule…</p>
+      </div>
+
+      <div class="league-strip" id="league-strip" aria-label="Filter by league">
+        <button class="league-chip is-active" type="button" data-league="all">
+          <span>All leagues</span><b id="count-all">0</b>
+        </button>
+      </div>
+
+      <div id="schedule-loading" class="loading-state" role="status">
+        <span class="loader"></span>
+        Building score distributions…
+      </div>
+      <div id="schedule-empty" class="empty-state" hidden>
+        <span class="empty-icon" aria-hidden="true">◇</span>
+        <h3>No games in this window</h3>
+        <p>This league may be out of season, or the public schedule has not been refreshed.</p>
+      </div>
+      <div id="schedule-board" class="schedule-board" aria-live="polite"></div>
+    </section>
+
+    <section id="lab-view" class="view-panel" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Counterfactual studio</p>
+          <h2>Build a hypothetical matchup</h2>
+        </div>
+        <p class="updated-text">Same inputs + seed = exact replay</p>
+      </div>
+
+      <div class="lab-layout">
+        <form class="simulator-form" id="simulator-form">
+          <div class="field">
+            <label for="sim-league">League</label>
+            <select id="sim-league" name="league" required></select>
+          </div>
+          <div class="matchup-fields">
+            <div class="field">
+              <label for="home-team">Home team</label>
+              <select id="home-team" name="home_team_id" required></select>
+            </div>
+            <div class="versus-mark" aria-hidden="true">VS</div>
+            <div class="field">
+              <label for="away-team">Away team</label>
+              <select id="away-team" name="away_team_id" required></select>
+            </div>
+          </div>
+          <div class="sim-options">
+            <div class="field">
+              <label for="simulations">Simulations</label>
+              <select id="simulations" name="simulations">
+                <option value="5000">5,000 · Fast</option>
+                <option value="10000" selected>10,000 · Standard</option>
+                <option value="25000">25,000 · Deep</option>
+                <option value="50000">50,000 · Maximum</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="seed">Replay seed</label>
+              <input id="seed" name="seed" type="number" min="0" max="2147483647" value="20260726">
+            </div>
+            <label class="toggle">
+              <input id="neutral-site" name="neutral_site" type="checkbox">
+              <span></span>
+              Neutral site
+            </label>
+          </div>
+          <button class="button button-primary" type="submit" id="simulate-button">
+            Run matchup simulation
+          </button>
+          <p class="form-note">
+            Simulations use historical team form when available and shrink sparse
+            or stale samples toward transparent league priors.
+          </p>
+        </form>
+
+        <div class="lab-result" id="lab-result" aria-live="polite">
+          <div class="lab-placeholder">
+            <span aria-hidden="true">◎</span>
+            <h3>Your matchup appears here</h3>
+            <p>Select two teams and run the engine to see scores, win probabilities, and uncertainty.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Simulations are research outputs—not guarantees, wagering advice, or certified forecasts.
+      <a href="/docs">Inspect the API contract</a>.
+    </p>
+    <span>WATERBOY · v0.4.0</span>
+  </footer>
+</body>
+</html>
