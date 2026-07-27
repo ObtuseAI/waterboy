@@ -1,0 +1,90 @@
+{
+  "as_of": "2026-07-26T12:00:00+00:00",
+  "calibration_status": "provisional_not_independently_calibrated",
+  "candidate_only": true,
+  "canonical_digest": "45af7737ff85ff731f34620f771be3afa16d4d84b277fb989cfe4b8c31279d21",
+  "capital_authority": false,
+  "confidence_status": "MEDIUM_DATA_COVERAGE",
+  "data_rights": {
+    "model_training_status": "not_granted_by_this_envelope",
+    "redistribution_status": "not_granted_by_this_envelope",
+    "references": [
+      "https://example.test/source-terms"
+    ],
+    "source_terms_apply": true,
+    "status": "source_terms_and_local_authorization_must_be_verified"
+  },
+  "distributions": {
+    "away_score": {
+      "interval_mass": 0.8,
+      "lower": 88,
+      "mean": 106.3,
+      "upper": 121
+    },
+    "expected_margin": 7.8,
+    "home_score": {
+      "interval_mass": 0.8,
+      "lower": 95,
+      "mean": 114.2,
+      "upper": 135
+    },
+    "outcome": {
+      "away_win": 0.36,
+      "home_win": 0.63,
+      "tie": 0.01
+    },
+    "total_score": {
+      "interval_mass": 0.8,
+      "lower": 195,
+      "mean": 220.5,
+      "upper": 246
+    }
+  },
+  "evidence_status": "historical_form_provisional_not_calibrated",
+  "expires_at": "2026-07-26T12:10:00+00:00",
+  "freshness_status": "fresh_as_of_cutoff",
+  "limitations": [
+    "Projection is a simulation, not a guarantee or certified real-world forecast.",
+    "Roster, injury, player, coaching, weather, and travel inputs are not yet modeled.",
+    "Confidence describes data coverage and freshness, not demonstrated accuracy.",
+    "Candidate-only research artifact; it grants no order or capital authority.",
+    "Source terms and data rights must be verified by downstream consumers."
+  ],
+  "model": {
+    "champion_id": "waterboy.projection-incumbent",
+    "champion_version": "hierarchical-recency-opponent-adjusted-v1",
+    "draws": 100,
+    "fidelity": "F0",
+    "model_id": "waterboy.projection-engine",
+    "model_version": "hierarchical-recency-opponent-adjusted-v1",
+    "seed": 41
+  },
+  "observation_set_digest": "65098388c106edd44976b733f2360910b25fce29b42edc5c289e66be0a1e3bd2",
+  "order_authority": false,
+  "provenance": {
+    "observation_count": 13,
+    "sources": [
+      {
+        "latest_observed_at": "2026-07-26T11:30:00+00:00",
+        "observation_count": 13,
+        "payload_set_digest": "1aa271bdf01dbd4b9016911aade4a2fbf29675a6f082253c6d2cf9f316fe6093",
+        "source": "licensed_fixture",
+        "source_urls": [
+          "https://example.test/source-terms"
+        ]
+      }
+    ],
+    "target_revision_id": "fa733460d4a42699b0866868693ef452368567e1a454f540d12f3c361986cbbd"
+  },
+  "schema": "dumbmoney.sports-forecast-envelope.v1",
+  "target": {
+    "away_team_id": "BET",
+    "away_team_name": "Betas",
+    "game_id": "target",
+    "home_team_id": "ALP",
+    "home_team_name": "Alphas",
+    "league": "nba",
+    "neutral_site": false,
+    "starts_at": "2026-07-27T01:00:00+00:00"
+  }
+}

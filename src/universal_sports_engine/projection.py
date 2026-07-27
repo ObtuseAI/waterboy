@@ -96,6 +96,7 @@ class ProjectionContext:
     as_of: datetime
     history: tuple[GameRecord, ...]
     ratings: dict[str, TeamRating]
+    observation_revision_ids: tuple[str, ...]
 
 
 @dataclass(slots=True)
@@ -284,9 +285,18 @@ class ProjectionEngine:
         self,
         league: str,
         as_of: datetime,
-    ) -> tuple[tuple[GameRecord, ...], dict[str, TeamRating]]:
-        history = self.store.completed_games(league, before=as_of.isoformat(), limit=10_000)
-        return history, self.estimator.estimate(league, history, as_of=as_of)
+    ) -> tuple[tuple[GameRecord, ...], dict[str, TeamRating], tuple[str, ...]]:
+        revisions = self.store.completed_game_revisions_as_of(
+            league,
+            as_of=as_of,
+            limit=10_000,
+        )
+        history = tuple(revision.game for revision in revisions)
+        return (
+            history,
+            self.estimator.estimate(league, history, as_of=as_of),
+            tuple(revision.revision_id for revision in revisions),
+        )
 
     def prepare_context(
         self,
@@ -296,8 +306,14 @@ class ProjectionEngine:
     ) -> ProjectionContext:
         normalized = normalize_league_id(league)
         decision_time = (as_of or datetime.now(UTC)).astimezone(UTC)
-        history, ratings = self._history(normalized, decision_time)
-        return ProjectionContext(normalized, decision_time, history, ratings)
+        history, ratings, revision_ids = self._history(normalized, decision_time)
+        return ProjectionContext(
+            normalized,
+            decision_time,
+            history,
+            ratings,
+            revision_ids,
+        )
 
     def project(
         self,
@@ -326,7 +342,7 @@ class ProjectionEngine:
             raise ValueError(f"seed must be non-negative: {seed}")
         decision_time = (as_of or datetime.now(UTC)).astimezone(UTC)
         if context is None:
-            history, ratings = self._history(normalized, decision_time)
+            history, ratings, _revision_ids = self._history(normalized, decision_time)
         else:
             if context.league != normalized:
                 raise ValueError(

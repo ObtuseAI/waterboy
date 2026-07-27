@@ -183,9 +183,19 @@ selected teams, point-in-time history, model version, and seed.
 | `GET` | `/api/v1/leagues/{league}/teams` | Current team picker |
 | `GET` | `/api/v1/week` | Rolling current-week projection board |
 | `POST` | `/api/v1/simulations/hypothetical` | Reproducible matchup simulation |
+| `POST` | `/api/v1/exports/dumbmoney/sports-forecast` | Candidate-only point-in-time forecast envelope |
 | `POST` | `/api/v1/data/refresh` | Bounded public schedule refresh |
 
 OpenAPI is available at `/docs`.
+
+The DumbMoney export is schema
+`dumbmoney.sports-forecast-envelope.v1`. Its canonical SHA-256 identity commits
+to the exact append-only observation revisions, cutoff, model/champion version,
+seed, draw count, distributions, evidence, provenance, data-rights warnings,
+expiry, and authority invariants. It always emits `candidate_only=true`,
+`order_authority=false`, and `capital_authority=false`. It refuses future,
+stale, ambiguous, in-progress, or completed target observations and contains no
+wagering, brokerage, order, or capital interface.
 
 ## Determinism and governance
 
