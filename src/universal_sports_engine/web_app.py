@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import os
 from collections.abc import Awaitable, Callable
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -37,6 +37,27 @@ class RefreshRequest(BaseModel):
     start: date | None = None
     days: int = Field(default=7, ge=1, le=14)
     force: bool = False
+
+
+class DumbMoneyForecastRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    game_id: str = Field(min_length=1, max_length=160)
+    as_of: datetime
+    draws: int = Field(default=5_000, ge=100, le=50_000)
+    seed: int = Field(default=20_260_726, ge=0, le=2_147_483_647)
+    champion_id: str = Field(
+        default="waterboy.projection-incumbent",
+        min_length=1,
+        max_length=160,
+    )
+    champion_version: str = Field(
+        default="hierarchical-recency-opponent-adjusted-v1",
+        min_length=1,
+        max_length=160,
+    )
+    fidelity: str = Field(default="F0", min_length=2, max_length=16)
+    valid_for_seconds: int = Field(default=900, ge=1, le=86_400)
 
 
 def _runtime_path(primary_name: str, legacy_name: str, fallback: Path) -> Path:
@@ -134,6 +155,10 @@ def create_app(
     @app.post("/api/v1/simulations/hypothetical")
     def hypothetical(request: HypotheticalRequest) -> dict[str, Any]:
         return application_service.hypothetical(**request.model_dump())
+
+    @app.post("/api/v1/exports/dumbmoney/sports-forecast")
+    def dumbmoney_forecast(request: DumbMoneyForecastRequest) -> dict[str, Any]:
+        return application_service.dumbmoney_forecast(**request.model_dump())
 
     static_dir = Path(__file__).with_name("web") / "static"
     app.mount("/", StaticFiles(directory=static_dir, html=True), name="dashboard")

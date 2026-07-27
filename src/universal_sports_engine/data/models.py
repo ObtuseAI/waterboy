@@ -33,6 +33,14 @@ class GameRecord:
 
 
 @dataclass(frozen=True, slots=True)
+class GameObservationRevision:
+    """One immutable, content-addressed revision of a game observation."""
+
+    revision_id: str
+    game: GameRecord
+
+
+@dataclass(frozen=True, slots=True)
 class TeamRecord:
     league: str
     team_id: str
