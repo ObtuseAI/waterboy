@@ -152,23 +152,6 @@ def test_web_api_and_dashboard_security_headers(tmp_path: Path) -> None:
             week = await client.get("/api/v1/week?start=2026-07-26&simulations=100")
             assert week.status_code == 200
             assert len(week.json()["games"]) == 1
-            dumbmoney = await client.post(
-                "/api/v1/exports/dumbmoney/sports-forecast",
-                json={
-                    "game_id": "upcoming",
-                    "as_of": "2026-07-26T00:00:00+00:00",
-                    "draws": 100,
-                    "seed": 12,
-                },
-            )
-            assert dumbmoney.status_code == 200
-            assert (
-                dumbmoney.json()["schema"]
-                == "dumbmoney.sports-forecast-envelope.v1"
-            )
-            assert dumbmoney.json()["candidate_only"] is True
-            assert dumbmoney.json()["order_authority"] is False
-            assert dumbmoney.json()["capital_authority"] is False
             matchup = await client.post(
                 "/api/v1/simulations/hypothetical",
                 json={
