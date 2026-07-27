@@ -8,10 +8,6 @@ from universal_sports_engine.analytical import (
     simulate_many_analytical,
     simulate_profile_analytical,
 )
-from universal_sports_engine.dumbmoney import (
-    DumbMoneyForecastExporter,
-    SportsForecastEnvelopeV1,
-)
 from universal_sports_engine.simulation import (
     counterfactual_game,
     simulate_game,
@@ -23,8 +19,6 @@ __version__ = "0.4.0"
 __all__ = [
     "AdaptiveAnalyticalResult",
     "AnalyticalResult",
-    "DumbMoneyForecastExporter",
-    "SportsForecastEnvelopeV1",
     "counterfactual_game",
     "simulate_analytical",
     "simulate_ensemble_analytical",

@@ -12,12 +12,11 @@ from universal_sports_engine.data.espn import EspnScoreboardClient
 from universal_sports_engine.data.models import GameRecord
 from universal_sports_engine.data.pipeline import SportsDataPipeline
 from universal_sports_engine.data.store import SportsDataStore
-from universal_sports_engine.dumbmoney import DumbMoneyForecastExporter
 from universal_sports_engine.league_packs.registry import (
     league_identities,
     normalize_league_id,
 )
-from universal_sports_engine.projection import PROJECTION_MODEL_VERSION, ProjectionEngine
+from universal_sports_engine.projection import ProjectionEngine
 
 LEAGUE_PRESENTATION = {
     "mlb": {"short_name": "MLB", "accent": "coral"},
@@ -71,7 +70,6 @@ class SportsEngineService:
         self.store = store
         self.pipeline = pipeline
         self.projections = projections
-        self.dumbmoney = DumbMoneyForecastExporter(store, projections)
 
     @classmethod
     def from_paths(cls, data_path: Path, cache_dir: Path) -> SportsEngineService:
@@ -203,32 +201,6 @@ class SportsEngineService:
         )
         return asdict(projection)
 
-    def dumbmoney_forecast(
-        self,
-        *,
-        game_id: str,
-        as_of: datetime,
-        draws: int = 5_000,
-        seed: int = 20_260_726,
-        champion_id: str = "waterboy.projection-incumbent",
-        champion_version: str = PROJECTION_MODEL_VERSION,
-        fidelity: str = "F0",
-        valid_for_seconds: int = 900,
-    ) -> dict[str, Any]:
-        """Export a candidate-only, point-in-time DumbMoney forecast envelope."""
-
-        envelope = self.dumbmoney.export(
-            game_id,
-            as_of=as_of,
-            draws=draws,
-            seed=seed,
-            champion_id=champion_id,
-            champion_version=champion_version,
-            fidelity=fidelity,
-            valid_for=timedelta(seconds=valid_for_seconds),
-        )
-        return envelope.as_dict()
-
     def health(self) -> dict[str, Any]:
         database = self.store.health()
         return {
@@ -236,10 +208,7 @@ class SportsEngineService:
             "engine_name": "Waterboy",
             "engine_version": "0.4.0",
             "database": database,
-            "candidate_only": True,
             "execution_authority": False,
-            "order_authority": False,
-            "capital_authority": False,
             "remote_writes": False,
             "supported_leagues": list(LEAGUE_ORDER),
         }
